@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Previews — Architectural &amp; Spatial Studies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #000000;
+    --canvas: #F0EFEA;
+    --forest: #2C4A3E;
+    --forest-ink: #2C4A3E;
+    --stone: #8A8A8A;
+    --warm-white: #E8E6E1;
+    --card-hover: #E2DFD9;
+    --thumb-bg: #DFDDD7;
+    --hairline: rgba(0, 0, 0, 0.12);
+    --emphasis-bg: #2C4A3E;
+    --emphasis-ink: #F0EFEA;
+    --emphasis-muted: rgba(240, 239, 234, 0.75);
+
+    --font-display: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+    --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    --gutter: clamp(1.5rem, 5vw, 5rem);
+  }
+
+  [data-theme="dark"] {
+    --ink: #F0EFEA;
+    --canvas: #121210;
+    --forest: #2C4A3E;
+    --forest-ink: #86B5A0;
+    --stone: #8E8D87;
+    --warm-white: #1A1A17;
+    --card-hover: #22221E;
+    --thumb-bg: #161613;
+    --hairline: rgba(240, 239, 234, 0.14);
+    --emphasis-bg: #2C4A3E;
+    --emphasis-ink: #F0EFEA;
+    --emphasis-muted: rgba(240, 239, 234, 0.78);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    font-size: 16px;
+    background: var(--canvas);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  /* Navigation Bar */
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 2rem var(--gutter);
+    border-bottom: 1px solid var(--hairline);
+    background: var(--canvas);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.875rem;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    flex: none;
+    display: block;
+  }
+
+  .brand-name {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+
+  .nav-meta {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .nav-link {
+    font-size: 0.875rem;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    text-decoration: none;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .nav-link:hover,
+  .nav-link:focus-visible {
+    color: var(--forest-ink);
+    border-bottom-color: var(--forest-ink);
+    outline: none;
+  }
+
+  .theme-toggle {
+    appearance: none;
+    background: transparent;
+    border: 1px solid var(--hairline);
+    border-radius: 0;
+    padding: 0.45rem 0.85rem;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .theme-toggle:hover,
+  .theme-toggle:focus-visible {
+    border-color: var(--forest-ink);
+    color: var(--forest-ink);
+    outline: none;
+  }
+
+  .nav-count {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+
+  /* Hero Section */
+  .hero {
+    padding: clamp(4.5rem, 10vw, 8rem) var(--gutter) clamp(3.5rem, 7vw, 6rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    gap: 2rem 4rem;
+    align-items: end;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .hero-kicker {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(3rem, 7.2vw, 6rem);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    max-width: 14ch;
+  }
+
+  .hero-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 34ch;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  .hero-note {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+
+  /* Gallery Section */
+  .gallery-section {
+    padding: clamp(4rem, 8vw, 8rem) var(--gutter);
+  }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 2rem;
+    margin-bottom: clamp(2.5rem, 4vw, 4rem);
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+
+  main.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  /* Case Study Card — sharp corners, flat warm-white surface, no shadows */
+  a.card {
+    display: flex;
+    flex-direction: column;
+    background: var(--warm-white);
+    color: var(--ink);
+    text-decoration: none;
+    border-radius: 0;
+    transition: background-color 0.25s ease;
+  }
+
+  a.card:hover,
+  a.card:focus-visible {
+    background: var(--card-hover);
+    outline: 1px solid var(--forest-ink);
+    outline-offset: -1px;
+  }
+
+  .thumb {
+    position: relative;
+    width: 100%;
+    padding-top: 62.5%;
+    background: var(--thumb-bg);
+    overflow: hidden;
+    border-radius: 0;
+  }
+
+  .thumb iframe {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1440px;
+    height: 900px;
+    border: 0;
+    transform-origin: 0 0;
+    pointer-events: none;
+    background: #0b0d13;
+  }
+
+  .thumb .ph {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--stone);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background: var(--thumb-bg);
+  }
+
+  .meta {
+    padding: 1.5rem 1.75rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .meta-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  .index-label {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+
+  .open {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--forest-ink);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease;
+  }
+
+  a.card:hover .open,
+  a.card:focus-visible .open {
+    border-bottom-color: var(--forest-ink);
+  }
+
+  .name {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.625rem, 2.4vw, 2.125rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .file {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--stone);
+    word-break: break-all;
+  }
+
+  .empty {
+    grid-column: 1 / -1;
+    color: var(--stone);
+    padding: 4rem 0;
+    font-size: 0.875rem;
+  }
+
+  /* Emphasis Block — solid forest green field */
+  .emphasis {
+    margin: 0 var(--gutter) clamp(4rem, 8vw, 8rem);
+    background: var(--emphasis-bg);
+    color: var(--emphasis-ink);
+    padding: clamp(2.5rem, 5vw, 4.5rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2rem;
+    align-items: end;
+    border-radius: 0;
+  }
+
+  .emphasis-kicker {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--emphasis-muted);
+    margin-bottom: 1rem;
+  }
+
+  .emphasis-quote {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    color: var(--emphasis-ink);
+    max-width: 26ch;
+  }
+
+  .emphasis-meta {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--emphasis-muted);
+    max-width: 28ch;
+  }
+
+  /* Footer */
+  footer {
+    padding: 2rem var(--gutter) 3rem;
+    border-top: 1px solid var(--hairline);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+
+  @media (max-width: 900px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    main.grid {
+      grid-template-columns: 1fr;
+    }
+
+    .emphasis {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .nav {
+      padding: 1.5rem var(--gutter);
+    }
+
+    .nav-meta .nav-link {
+      display: none;
+    }
+
+    .section-head {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .meta {
+      padding: 1.25rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Primary">
+  <a class="brand" href="#top">
+    <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+      <rect width="28" height="28" fill="#2C4A3E"/>
+      <path d="M6 22V8L14 5V19L6 22Z" fill="#F0EFEA"/>
+      <path d="M14 5L22 8V22L14 19V5Z" fill="#E8E6E1" fill-opacity="0.72"/>
+    </svg>
+    <span class="brand-name">Spatial Archive</span>
+  </a>
+  <div class="nav-meta">
+    <a class="nav-link" href="#studies">Studies</a>
+    <span class="nav-count" id="count"></span>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false">Dark</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div>
+    <p class="hero-kicker">Real Estate &amp; Architectural Visualization</p>
+    <h1 class="hero-title">Project Previews</h1>
+  </div>
+  <div class="hero-aside">
+    <p class="hero-desc">
+      A curated index of interactive residential studies, cliffside builds, and spatial WebGL environments rendered live at 1440&times;900.
+    </p>
+    <p class="hero-note">Select any plate to inspect full-bleed</p>
+  </div>
+</header>
+
+<section class="gallery-section" id="studies" aria-labelledby="studies-heading">
+  <div class="section-head">
+    <h2 class="section-title" id="studies-heading">Selected Studies</h2>
+    <span class="section-label">Live Viewport Index</span>
+  </div>
+  <main class="grid" id="grid"></main>
+</section>
+
+<aside class="emphasis" aria-label="Curatorial note">
+  <div>
+    <p class="emphasis-kicker">Material &amp; Spatial Restraint</p>
+    <p class="emphasis-quote">Architecture, light, and terrain framed without visual noise.</p>
+  </div>
+  <p class="emphasis-meta">
+    Previews load automatically as they enter the viewport and unload off-screen to preserve GPU headroom.
+  </p>
+</aside>
+
+<footer>
+  <span>Project Previews — Index</span>
+  <span>1440 &times; 900 Live Canvas</span>
+</footer>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const toggle = document.getElementById("themeToggle");
+  const storageKey = "foreknown-theme";
+
+  const applyTheme = theme => {
+    const isDark = theme === "dark";
+    root.setAttribute("data-theme", theme);
+    toggle.setAttribute("aria-pressed", String(isDark));
+    toggle.textContent = isDark ? "Light" : "Dark";
+  };
+
+  const saved = (() => {
+    try { return localStorage.getItem(storageKey); } catch { return null; }
+  })();
+  const initial = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  applyTheme(initial);
+
+  toggle.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem(storageKey, next); } catch {}
+  });
+
+  const FILES = [
+    "penthouse-rain.html",
+    "skyline-homes.html",
+    "infinity-zoom.html",
+    "monolith-hero.html",
+    "archviz-studio.html",
+    "saltline_builders_cliff_house.html",
+    "alpine-tower-ride.html"
+  ];
+
+  // Optional display names. Leave a key out to use the file name.
+  const NAMES = {};
+
+  const niceName = f => NAMES[f] ||
+    f.replace(/\.html?$/i, "").replace(/[-_]+/g, " ")
+     .replace(/\b\w/g, c => c.toUpperCase());
+
+  const SW = 1440, SH = 900;
+  const grid = document.getElementById("grid");
+  document.getElementById("count").textContent = FILES.length + " studies";
+
+  const frames = [];
+
+  FILES.forEach((file, idx) => {
+    const href = encodeURI(file);
+    const num = String(idx + 1).padStart(2, "0");
+    const card = document.createElement("a");
+    card.className = "card";
+    card.href = href;
+    card.target = "_blank";
+    card.rel = "noopener";
+    card.innerHTML =
+      '<div class="thumb"><div class="ph">Loading preview…</div></div>' +
+      '<div class="meta">' +
+        '<div class="meta-top"><span class="index-label">Study ' + num + '</span><span class="open">Open ↗</span></div>' +
+        '<div class="name"></div>' +
+        '<div class="file"></div>' +
+      '</div>';
+    card.querySelector(".name").textContent = niceName(file);
+    card.querySelector(".file").textContent = file;
+
+    const thumb = card.querySelector(".thumb");
+    const frame = document.createElement("iframe");
+    frame.title = niceName(file) + " preview";
+    frame.setAttribute("loading", "lazy");
+    frame.setAttribute("tabindex", "-1");
+    frame.setAttribute("aria-hidden", "true");
+    frame.setAttribute("sandbox", "allow-scripts allow-same-origin");
+    thumb.appendChild(frame);
+
+    // Scale the 1440x900 page to fit the card width
+    const fit = () => {
+      const s = thumb.clientWidth / SW;
+      frame.style.transform = `scale(${s})`;
+    };
+    new ResizeObserver(fit).observe(thumb);
+    fit();
+
+    frames.push({ frame, href, thumb, card });
+    grid.appendChild(card);
+  });
+
+  // Load previews only when near the viewport, unload when far away
+  // so many WebGL pages don't run at once.
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      const item = frames.find(f => f.thumb === e.target);
+      if (!item) return;
+      if (e.isIntersecting) {
+        if (!item.frame.getAttribute("src")) {
+          item.frame.src = item.href;
+          item.frame.onload = () => {
+            item.thumb.querySelector(".ph")?.remove();
+          };
+        }
+      } else if (item.frame.getAttribute("src")) {
+        item.frame.removeAttribute("src");
+        item.frame.srcdoc = "";
+        item.thumb.insertAdjacentHTML("beforeend", '<div class="ph">Loading preview…</div>');
+      }
+    });
+  }, { rootMargin: "300px 0px" });
+
+  frames.forEach(f => io.observe(f.thumb));
+
+  if (!FILES.length) {
+    grid.innerHTML = '<p class="empty">No pages listed.</p>';
+  }
+})();
+</script>
+</body>
+</html>

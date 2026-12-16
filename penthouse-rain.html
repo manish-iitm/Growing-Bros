@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harborlux — Claim Your Summit</title>
+<meta name="description" content="Harborlux: harbour-view penthouses above a city that never sleeps. Claim your summit.">
+<link rel="preload" href="https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{
+  font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;
+  src:url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format("woff2");
+}
+
+:root{
+  --u:min(calc(100vw / 1440), calc(100vh / 900));
+  --sw:100vw;
+  color-scheme:dark;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#0D0A22;overflow:hidden}
+a{color:inherit;text-decoration:none}
+body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+
+/* ---------- Hero and stage ---------- */
+.hero{
+  position:relative;width:100%;height:100vh;height:100svh;min-height:520px;
+  overflow:hidden;background:#0D0A22;isolation:isolate;color:#fff;
+}
+.hero.intro .nav{opacity:0;transform:translateY(-6px)}
+.hero.intro .l{opacity:0;transform:translateY(.14em)}
+.hero.intro .kick{opacity:0;transform:translateX(-.1em) translateY(.5em)}
+.hero.intro .topshade{opacity:0}
+.hero.intro .head{transform:translateY(6%)}
+.hero.intro .front{transform:translateY(66%)}
+.hero.final .nav{opacity:1;transform:none}
+.hero.final .l{opacity:1;transform:none}
+.hero.final .kick{opacity:1;transform:translateX(-.1em)}
+.hero.final .topshade{opacity:1}
+.hero.final .head,.hero.final .front,.hero.final .mid,.hero.final .back{transform:none}
+.hero.final .opening,.hero.final .doors{display:none}
+.hero.final .rain,.hero.final #tilt{display:none}
+
+.stage{
+  position:absolute;left:50%;top:50%;z-index:1;
+  width:var(--sw);height:calc(var(--sw) * 9 / 16);
+  transform:translate(-50%,-50%);
+}
+.layer{position:absolute;inset:0}
+.back{transform-origin:50% 40%}
+.mid{transform-origin:50% 45%}
+.front{transform-origin:50% 100%}
+.fill{position:absolute;left:0;top:0;width:100%;height:100%;display:block;object-fit:cover}
+.rain{opacity:0;transition:opacity .7s linear}
+.rain.on{opacity:1}
+.topshade{
+  position:absolute;left:0;right:0;top:0;height:45%;
+  background:linear-gradient(rgba(13,8,40,.45),rgba(13,8,40,0));
+}
+
+/* Headline block spans the viewport, centred on it */
+.head{
+  position:absolute;top:0;left:calc(50% - 50vw);width:100vw;height:100%;
+  color:#fff;pointer-events:none;
+}
+.kick{
+  position:absolute;left:0;width:100%;text-align:center;white-space:nowrap;
+  font-weight:300;letter-spacing:-.01em;line-height:1;
+  transform:translateX(-.1em);
+}
+.word{
+  position:absolute;left:0;width:100%;text-align:center;white-space:nowrap;
+  font-weight:700;letter-spacing:-.045em;line-height:1;color:#fff;font-size:100px;
+}
+.l{display:inline-block}
+.probe{
+  position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;
+  font-weight:700;font-size:100px;letter-spacing:-.045em;
+}
+
+/* Glass tint between the posts, in the front layer */
+.tint{
+  position:absolute;left:5.2%;right:4.1%;top:57.9%;height:25.4%;
+  background:linear-gradient(rgba(190,200,255,.10) 0%,rgba(150,160,230,.05) 60%,rgba(120,130,210,.08) 100%);
+  backdrop-filter:blur(1.2px) saturate(1.05);
+  -webkit-backdrop-filter:blur(1.2px) saturate(1.05);
+}
+.tint::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.18);
+}
+
+/* ---------- Opening (aerial, tilt video, doors) ---------- */
+.box{
+  position:absolute;left:50%;top:50%;
+  width:var(--sw);height:calc(var(--sw) * 9 / 16);
+  transform:translate(-50%,-50%);
+}
+.opening{z-index:6;pointer-events:none}
+#tilt{opacity:0}
+.doors{z-index:7;pointer-events:none}
+.door{position:absolute;top:0;width:50%;height:100%;background-size:200% 100%;background-repeat:no-repeat}
+.dl{left:0;background-position:0 50%}
+.dr{left:50%;background-position:100% 50%}
+
+/* ---------- Nav (pinned to the viewport) ---------- */
+.nav{
+  position:fixed;top:calc(52 * var(--u));left:0;right:0;z-index:9;
+  height:calc(48 * var(--u));padding:0 calc(125 * var(--u));
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  font-size:calc(15 * var(--u));
+}
+.brand{
+  justify-self:start;color:#fff;font-weight:600;line-height:1;
+  font-size:calc(17 * var(--u));letter-spacing:.28em;
+}
+.pill{
+  justify-self:center;align-self:stretch;display:flex;align-items:center;
+  gap:calc(6 * var(--u));padding:calc(5 * var(--u));border-radius:999px;
+  background:rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);
+}
+.pill a{
+  display:flex;align-items:center;justify-content:center;white-space:nowrap;
+  height:calc(38 * var(--u));padding:0 calc(22 * var(--u));border-radius:999px;
+  color:rgba(255,255,255,.88);font-size:calc(15 * var(--u));line-height:1;
+  transition:background .25s,color .25s;
+}
+.pill a:hover{background:rgba(255,255,255,.14);color:#fff}
+.pill a.on{background:#fff;color:#180F3C;font-weight:600}
+.pill a.on:hover{background:#fff}
+.right{justify-self:end;display:flex;align-items:center;gap:calc(30 * var(--u))}
+.eng{
+  display:flex;align-items:center;gap:calc(9 * var(--u));
+  color:rgba(255,255,255,.9);font-size:calc(15 * var(--u));line-height:1;
+}
+.eng svg{width:calc(20 * var(--u));height:calc(20 * var(--u));flex:none}
+.enq{
+  display:flex;align-items:center;height:calc(44 * var(--u));
+  padding:0 calc(27 * var(--u));border-radius:999px;
+  background:#F2B8C0;color:#180F3C;font-weight:600;
+  font-size:calc(15 * var(--u));white-space:nowrap;
+  transition:transform .25s,background .25s;
+}
+.enq:hover{transform:translateY(-1px);background:#F7C9D0}
+
+/* ---------- Small screens: below 820 px wide ---------- */
+@media (max-width:819.98px){
+  :root{--u:1px}
+  .nav{
+    top:16px;left:0;right:0;height:auto;padding:0 18px;
+    grid-template-columns:1fr auto;
+    grid-template-areas:"brand right" "pill pill";
+    row-gap:12px;
+  }
+  .brand{grid-area:brand;font-size:14px;letter-spacing:.22em}
+  .right{grid-area:right;gap:16px}
+  .eng{font-size:13px}
+  .eng svg{width:16px;height:16px}
+  .enq{height:36px;padding:0 16px;font-size:13px}
+  .pill{grid-area:pill;justify-self:stretch;height:40px;padding:4px}
+  .pill a{flex:1;height:32px;font-size:12px;padding:0 10px}
+}
+@media (max-width:360px){
+  .pill a{font-size:11px;padding:0 6px}
+}
+/* ---------- Short landscape screens (height up to 500 px) ---------- */
+@media (max-height:500px){
+  .nav{
+    top:12px;height:34px;padding:0 24px;
+    grid-template-columns:1fr auto 1fr;grid-template-areas:none;row-gap:0;
+  }
+  .brand,.right,.pill{grid-area:auto}
+  .brand{font-size:13px}
+  .eng{font-size:12px}
+  .eng svg{width:14px;height:14px}
+  .enq{height:32px;font-size:12px;padding:0 16px}
+  .pill{height:34px;padding:3px;justify-self:center;align-self:center;width:auto}
+  .pill a{flex:none;height:28px;font-size:12px;padding:0 14px}
+}
+</style>
+</head>
+<body>
+
+<div class="hero intro" id="hero">
+
+  <div class="stage" id="stage">
+    <div class="layer back" id="back">
+      <img class="fill" id="imgBack" alt="">
+      <video class="fill rain" id="rainA" muted playsinline preload="auto" aria-hidden="true"></video>
+      <video class="fill rain" id="rainB" muted playsinline preload="auto" aria-hidden="true"></video>
+      <div class="topshade" id="topshade"></div>
+    </div>
+
+    <div class="head" id="head">
+      <div class="kick" id="kick">Claim Your</div>
+      <h1 class="word" id="word" aria-label="Claim Your Summit"></h1>
+    </div>
+
+    <div class="layer mid" id="mid">
+      <img class="fill" id="imgMid" alt="">
+    </div>
+
+    <div class="layer front" id="front">
+      <div class="tint"></div>
+      <img class="fill" id="imgFront" alt="">
+    </div>
+  </div>
+
+  <div class="box opening" id="opening">
+    <img class="fill" id="aerial" alt="">
+    <video class="fill" id="tilt" muted playsinline preload="auto" aria-hidden="true"></video>
+  </div>
+
+  <div class="box doors" id="doors">
+    <div class="door dl" id="doorL"></div>
+    <div class="door dr" id="doorR"></div>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="/">HARBORLUX</a>
+    <nav class="pill" aria-label="Primary">
+      <a class="on" href="#">Home</a>
+      <a href="#">The Firm</a>
+      <a href="#">Skyline Homes</a>
+      <a href="#">Talk To Us</a>
+    </nav>
+    <div class="right">
+      <span class="eng">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M3 12h18"/>
+          <path d="M12 3c-3 3.5-3 14.5 0 18M12 3c3 3.5 3 14.5 0 18"/>
+        </svg>
+        Eng
+      </span>
+      <a class="enq" href="#">Enquire</a>
+    </div>
+  </header>
+
+  <span class="probe" id="probe">Summit</span>
+</div>
+
+<script>
+(() => {
+"use strict";
+
+const DUR = 7400;
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const URL_ = {
+  door:   "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_063048_97fd9a70-adbe-46bd-bfce-ec1004f6c7d8.png&w=2000&q=85",
+  aerial: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_063055_ee1debcd-d200-484f-b94f-fad6dcffd4eb.png&w=2000&q=85",
+  back:   "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_063251_24fbd7cc-00df-49ec-8fbf-d8a0349b1e98.png&w=2000&q=85",
+  mid:    "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_063252_b9f2fecf-9be0-485f-842f-3aa6bbc251f2.png&w=2000&q=85",
+  front:  "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_063151_7804d758-a2eb-4499-9b56-8f493edbb206.png&w=2000&q=85"
+};
+const TILT = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261117_063355_a600befc-45d6-4a32-9db6-9d6565a89609.mp4";
+const RAIN = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261117_063703_04e54df7-2236-4dff-b95b-a9a34c1f78ec.mp4";
+
+const $ = id => document.getElementById(id);
+const hero = $("hero"), nav = $("nav"), probe = $("probe"), word = $("word"), kick = $("kick");
+const head = $("head"), mid = $("mid"), front = $("front"), back = $("back"), topshade = $("topshade");
+const doorL = $("doorL"), doorR = $("doorR"), doors = $("doors"), opening = $("opening");
+const tilt = $("tilt"), rainA = $("rainA"), rainB = $("rainB");
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+
+/* ---------- Content ---------- */
+word.innerHTML = [..."Summit"].map(c => `<span class="l">${c}</span>`).join("");
+const letters = [...word.querySelectorAll(".l")];
+
+$("imgBack").src = URL_.back;
+$("imgMid").src = URL_.mid;
+$("imgFront").src = URL_.front;
+$("aerial").src = URL_.aerial;
+doorL.style.backgroundImage = doorR.style.backgroundImage = `url("${URL_.door}")`;
+
+if (!RM) {
+  tilt.src = TILT;
+  rainA.src = RAIN;
+  rainB.src = RAIN;
+}
+tilt.muted = rainA.muted = rainB.muted = true;
+
+/* ---------- Layout ---------- */
+let kBase = 0.864; // baseline offset from line-box top, in em (line-height 1)
+
+function metrics() {
+  const c = document.createElement("canvas").getContext("2d");
+  c.font = "700 100px Inter";
+  const m = c.measureText("Summit");
+  const A = m.fontBoundingBoxAscent ?? 96.9;
+  const D = m.fontBoundingBoxDescent ?? 24.2;
+  return (1 - (A + D) / 100) / 2 + A / 100;
+}
+
+function layout() {
+  const vw = hero.clientWidth, vh = hero.clientHeight;
+  const sw = Math.max(vw, vh * 16 / 9), sh = sw * 9 / 16;
+  document.documentElement.style.setProperty("--sw", sw + "px");
+
+  const stageTop = (vh - sh) / 2;
+  const portrait = vh > 1.2 * vw;
+  const baseY = (portrait ? 0.362 : 0.43) * sh;   // stage coordinates
+  const baseVp = stageTop + baseY;                // viewport coordinates
+  const navB = nav.getBoundingClientRect().bottom;
+  const wpe = probe.getBoundingClientRect().width / 100; // width per em
+
+  const fsA = 0.625 * sw / wpe;
+  const fsB = 0.92 * vw / wpe;
+  const fsC = (baseVp - (navB + 0.035 * vh)) / 0.88;
+  const fs = Math.max(1, Math.min(fsA, fsB, fsC));
+
+  word.style.fontSize = fs + "px";
+  word.style.top = (baseY - kBase * fs) + "px";
+
+  const kfs = 0.118 * fs;
+  const kickBaseline = baseY - 0.727 * fs - 0.02 * fs;
+  kick.style.fontSize = kfs + "px";
+  kick.style.top = (kickBaseline - kBase * kfs) + "px";
+}
+
+/* ---------- Intro timeline (Web Animations, driven by one clock) ---------- */
+const anims = [];
+function track(el, frames) {
+  const kf = frames.map(([t, props, easing]) => ({ ...props, offset: t / DUR, easing: easing || "linear" }));
+  const a = el.animate(kf, { duration: DUR, fill: "both" });
+  a.pause();
+  anims.push(a);
+}
+
+const EASE_LETTER = "cubic-bezier(.2,.65,.3,1)";
+
+function buildIntro() {
+  // Doors
+  track(doorL, [
+    [0, { transform: "translateX(0%)" }],
+    [20, { transform: "translateX(0%)" }, "cubic-bezier(.1,.2,.8,1)"],
+    [1130, { transform: "translateX(-101%)" }],
+    [DUR, { transform: "translateX(-101%)" }]
+  ]);
+  track(doorR, [
+    [0, { transform: "translateX(0%)" }],
+    [20, { transform: "translateX(0%)" }, "cubic-bezier(.4,.6,.9,1)"],
+    [1240, { transform: "translateX(101%)" }],
+    [DUR, { transform: "translateX(101%)" }]
+  ]);
+
+  // Tilt video fades in over the identical aerial still
+  track(tilt, [
+    [0, { opacity: 0 }],
+    [1190, { opacity: 0 }, "ease-in-out"],
+    [1470, { opacity: 1 }],
+    [DUR, { opacity: 1 }]
+  ]);
+
+  // Opening box fades out at the handoff
+  track(opening, [
+    [0, { opacity: 1 }],
+    [2450, { opacity: 1 }, "cubic-bezier(.45,0,.55,1)"],
+    [2950, { opacity: 0 }],
+    [DUR, { opacity: 0 }]
+  ]);
+
+  // Nav
+  track(nav, [
+    [0, { opacity: 0, transform: "translateY(-6px)" }, "ease-out"],
+    [2450, { opacity: 0, transform: "translateY(-6px)" }, "ease-out"],
+    [2750, { opacity: 1, transform: "translateY(0px)" }],
+    [DUR, { opacity: 1, transform: "translateY(0px)" }]
+  ]);
+
+  // Kicker
+  const kHid = { opacity: 0, transform: "translateX(-0.1em) translateY(0.5em)" };
+  const kVis = { opacity: 1, transform: "translateX(-0.1em) translateY(0em)" };
+  track(kick, [[0, kHid], [2450, kHid, EASE_LETTER], [3100, kVis], [DUR, kVis]]);
+
+  // Letters, left to right
+  letters.forEach((el, i) => {
+    const s0 = 2450 + i * 54, s1 = s0 + 700;
+    const hid = { opacity: 0, transform: "translateY(0.14em)" };
+    const vis = { opacity: 1, transform: "translateY(0em)" };
+    track(el, [[0, hid], [s0, hid, EASE_LETTER], [s1, vis], [DUR, vis]]);
+  });
+
+  // Top shade
+  track(topshade, [
+    [0, { opacity: 0 }],
+    [2900, { opacity: 0 }, "ease-in-out"],
+    [3700, { opacity: 1 }],
+    [DUR, { opacity: 1 }]
+  ]);
+
+  // Back layer drift
+  track(back, [
+    [0, { transform: "translateY(0%)" }],
+    [2900, { transform: "translateY(0%)" }, "cubic-bezier(.45,0,.35,1)"],
+    [4300, { transform: "translateY(-1.5%)" }],
+    [DUR, { transform: "translateY(-1.5%)" }]
+  ]);
+
+  // Mid layer: rises over the word's feet, holds, sinks back
+  track(mid, [
+    [0, { transform: "translateY(0%)" }],
+    [2900, { transform: "translateY(0%)" }, "cubic-bezier(.45,0,.3,1)"],
+    [4300, { transform: "translateY(-4%)" }, "linear"],
+    [4600, { transform: "translateY(-4%)" }, "cubic-bezier(.45,0,.55,1)"],
+    [6900, { transform: "translateY(0%)" }],
+    [DUR, { transform: "translateY(0%)" }]
+  ]);
+
+  // Headline block drifts up
+  track(head, [
+    [0, { transform: "translateY(6%)" }],
+    [3000, { transform: "translateY(6%)" }, "cubic-bezier(.3,0,.4,1)"],
+    [4800, { transform: "translateY(0%)" }],
+    [DUR, { transform: "translateY(0%)" }]
+  ]);
+
+  // Front layer: the man rises, overshoots, settles
+  track(front, [
+    [0, { transform: "translateY(66%)" }],
+    [3350, { transform: "translateY(66%)" }, "cubic-bezier(.2,.5,.2,1)"],
+    [6000, { transform: "translateY(-2.5%)" }, "cubic-bezier(.45,0,.55,1)"],
+    [7300, { transform: "translateY(0%)" }],
+    [DUR, { transform: "translateY(0%)" }]
+  ]);
+}
+
+/* ---------- Tilt video playback ---------- */
+let CLIP = 5.04, BASE = CLIP / 1.6;
+let tiltOn = false, tiltDone = false;
+
+function driveTilt(sec) {
+  if (sec >= 1.25 && sec < 2.85) {
+    if (!tiltOn) {
+      tiltOn = true;
+      tilt.currentTime = 0;
+      tilt.play().catch(() => {});
+    }
+    const target = (sec - 1.25) / 1.6 * CLIP;
+    const diff = target - tilt.currentTime;
+    tilt.playbackRate = BASE * clamp(1 + diff * 0.8, 0.85, 1.2);
+  } else if (sec >= 2.85 && !tiltDone) {
+    tiltDone = true;
+    tilt.pause();
+    tilt.currentTime = Math.max(0, CLIP - 0.04);
+  }
+}
+
+/* ---------- Rain loop ---------- */
+let rainOn = false, active = null;
+
+function startRain() {
+  rainOn = true;
+  active = rainA;
+  rainA.currentTime = 0;
+  rainA.play().catch(() => {});
+  rainA.classList.add("on");
+}
+
+function rainTime(v) {
+  if (v !== active || v.currentTime < 2.85) return;
+  const o = v === rainA ? rainB : rainA;
+  o.currentTime = 0;
+  o.play().catch(() => {});
+  o.classList.add("on");
+  v.classList.remove("on");
+  active = o;
+  setTimeout(() => v.pause(), 800);
+}
+rainA.addEventListener("timeupdate", () => rainTime(rainA));
+rainB.addEventListener("timeupdate", () => rainTime(rainB));
+
+/* ---------- Master clock ---------- */
+let t0 = 0, started = false;
+
+function tick(now) {
+  const ms = Math.max(0, now - t0);
+  const sec = ms / 1000;
+
+  for (const a of anims) a.currentTime = Math.min(ms, DUR);
+  driveTilt(sec);
+  if (sec >= 2.4 && !rainOn) startRain();
+
+  if (sec >= DUR / 1000) {
+    hero.classList.remove("intro");
+    opening.style.display = "none";
+    doors.style.display = "none";
+    return;
+  }
+  requestAnimationFrame(tick);
+}
+
+function startIntro() {
+  if (started || RM) return;
+  started = true;
+  buildIntro();
+  for (const a of anims) a.currentTime = 0;
+  t0 = performance.now();
+  requestAnimationFrame(tick);
+}
+
+/* ---------- Start-up ---------- */
+const fontsOK = Promise.all([
+  document.fonts.load("700 100px Inter"),
+  document.fonts.load("300 16px Inter")
+]).catch(() => {}).then(() => document.fonts.ready);
+
+fontsOK.then(() => {
+  kBase = metrics();
+  layout();
+});
+
+layout();
+window.addEventListener("resize", layout);
+
+if (RM) {
+  hero.classList.remove("intro");
+  hero.classList.add("final");
+} else {
+  const loadImg = src => new Promise(res => {
+    const im = new Image();
+    im.onload = im.onerror = res;
+    im.src = src;
+  });
+  const tiltReady = new Promise(res => {
+    if (tilt.readyState >= 4) return res();
+    tilt.addEventListener("canplaythrough", res, { once: true });
+    tilt.addEventListener("error", res, { once: true });
+  }).then(() => {
+    if (tilt.duration && isFinite(tilt.duration)) {
+      CLIP = tilt.duration;
+      BASE = CLIP / 1.6;
+    }
+  });
+
+  Promise.all([
+    loadImg(URL_.door), loadImg(URL_.aerial), loadImg(URL_.back),
+    loadImg(URL_.mid), loadImg(URL_.front), tiltReady, fontsOK
+  ]).then(() => setTimeout(startIntro, 120));
+
+  setTimeout(startIntro, 5000); // failsafe
+}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Bespoke Architecture Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root { font-family: 'Geist', sans-serif; color: #171717; background: #fff; font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: #fff; }
+    body { font-family: 'Geist', sans-serif; }
+    button, a { font: inherit; }
+    a { color: inherit; }
+    .page { min-height: 100vh; background: #fff; overflow: hidden; }
+    .navbar { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; justify-content: space-between; padding: 16px; }
+    .logo { display: block; width: 28px; height: 28px; flex: none; }
+    .menu-open { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); border: 0; padding: 8px; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; }
+    .menu-open span { width: 24px; height: 1.5px; border-radius: 99px; background: #171717; transition: width 300ms; }
+    .menu-open:hover span { width: 20px; }
+    .pill { display: inline-flex; justify-content: center; align-items: center; color: #fff; background: #171717; text-decoration: none; font-size: 14px; line-height: 20px; font-weight: 500; border-radius: 999px; transition: background-color 180ms; white-space: nowrap; }
+    .pill:hover { background: #262626; }
+    .nav-cta { display: none; padding: 10px 20px; }
+    .nav-spacer { width: 28px; }
+    .overlay { position: fixed; inset: 0; z-index: 60; background: rgb(0 0 0 / 50%); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity 500ms cubic-bezier(.16,1,.3,1); }
+    .overlay.open { opacity: 1; pointer-events: auto; }
+    .drawer { position: fixed; inset: 0; z-index: 70; background: #fff; padding: 16px; opacity: 0; transform: translateY(100%); pointer-events: none; transition: opacity 500ms cubic-bezier(.16,1,.3,1), transform 500ms cubic-bezier(.16,1,.3,1); }
+    .drawer.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; }
+    .menu-close { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; transition: background-color 180ms; }
+    .menu-close:hover { background: #f5f5f5; }
+    .menu-close span { position: absolute; width: 20px; height: 1.5px; border-radius: 99px; background: #171717; transition: transform 500ms cubic-bezier(.16,1,.3,1); }
+    .menu-close span:first-child { transform: translateY(-3px); }
+    .menu-close span:last-child { transform: translateY(3px); }
+    .drawer.open .menu-close span:first-child { transform: rotate(45deg); }
+    .drawer.open .menu-close span:last-child { transform: rotate(-45deg); }
+    .menu-content { padding-top: 44px; }
+    .menu-links { display: flex; flex-direction: column; align-items: flex-start; }
+    .menu-link { padding: 12px 0; color: #171717; text-decoration: none; font-size: 30px; line-height: 1.2; font-weight: 500; opacity: 0; transform: translateX(32px); transition: color 180ms, opacity 500ms cubic-bezier(.16,1,.3,1), transform 500ms cubic-bezier(.16,1,.3,1); }
+    .menu-link:hover { color: #737373; }
+    .drawer.open .menu-link { opacity: 1; transform: translateX(0); }
+    .drawer.open .menu-link:nth-child(1) { transition-delay: 150ms; }
+    .drawer.open .menu-link:nth-child(2) { transition-delay: 210ms; }
+    .drawer.open .menu-link:nth-child(3) { transition-delay: 270ms; }
+    .drawer.open .menu-link:nth-child(4) { transition-delay: 330ms; }
+    .drawer-cta { margin-top: 48px; padding: 12px 24px; opacity: 0; transform: translateY(16px); transition: opacity 500ms cubic-bezier(.16,1,.3,1), transform 500ms cubic-bezier(.16,1,.3,1), background-color 180ms; }
+    .drawer.open .drawer-cta { opacity: 1; transform: translateY(0); transition-delay: 400ms; }
+    .hero { padding: 96px 16px 4px; text-align: center; }
+    .hero h1 { max-width: 768px; margin: 0 auto; color: #171717; font-size: 36px; line-height: 1.05; letter-spacing: -0.045em; font-weight: 600; }
+    .hero p { max-width: 576px; margin: 16px auto 0; font-size: 16px; line-height: 1.625; color: #171717; }
+    .marquee-section { position: relative; padding: 16px 0; overflow: hidden; }
+    .marquee-viewport { width: 100%; overflow: hidden; touch-action: pan-y; }
+    .track { display: flex; width: max-content; gap: 12px; padding: 16px 0; user-select: none; cursor: grab; will-change: transform; }
+    .track.dragging { cursor: grabbing; }
+    .slide { width: 240px; height: 320px; flex: 0 0 auto; overflow: hidden; border-radius: 16px; }
+    .slide img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .mask { position: absolute; z-index: 10; left: 0; right: 0; height: 80px; pointer-events: none; }
+    .mask.top { top: 0; }
+    .mask.bottom { bottom: 0; }
+    .mask svg { display: block; width: 100%; height: 100%; }
+    .bottom-section { max-width: 672px; margin: 0 auto; padding: 8px 16px 48px; text-align: center; }
+    .bottom-section p { margin: 0; color: #171717; font-size: 16px; line-height: 1.625; }
+    .bottom-links { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; margin-top: 24px; }
+    .bottom-links a { color: #171717; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #a3a3a3; transition: text-decoration-color 180ms; }
+    .bottom-links a:hover { text-decoration-color: #171717; }
+    @media (min-width: 640px) {
+      .navbar { padding: 20px 24px; }
+      .nav-cta { display: inline-flex; }
+      .nav-spacer { display: none; }
+      .drawer { inset: 0 0 0 auto; width: 100%; max-width: 384px; padding: 20px 24px; transform: translateX(100%); }
+      .drawer.open { transform: translateX(0); }
+      .hero { padding: 112px 24px 4px; }
+      .hero h1 { font-size: 48px; }
+      .hero p { margin-top: 24px; font-size: 18px; }
+      .track { gap: 16px; }
+      .slide { width: 320px; height: 512px; }
+      .mask { height: 100px; }
+      .bottom-section { padding: 8px 24px 64px; }
+      .bottom-section p { font-size: 18px; }
+      .bottom-links { flex-direction: row; gap: 32px; margin-top: 32px; }
+    }
+    @media (min-width: 768px) { .navbar { padding-left: 40px; padding-right: 40px; } .hero h1 { font-size: 72px; } .hero p, .bottom-section p { font-size: 20px; } }
+    @media (min-width: 1024px) { .hero h1 { font-size: 88px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="#" aria-label="Bespoke Architecture Studio home">
+        <svg class="logo" viewBox="0 0 256 256" fill="#1a1a1a" aria-hidden="true"><path d="M 144 256 L 27.598 256 L 144 139.598 Z M 256 207.5 L 200 256 L 200 56 L 0 56 L 48 0 L 256 0 Z M 0 204.402 L 0 112 L 92.402 112 Z"/></svg>
+      </a>
+      <button class="menu-open" id="openMenu" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+      <a class="pill nav-cta" href="#">Book a meeting</a>
+      <div class="nav-spacer" aria-hidden="true"></div>
+    </nav>
+
+    <div class="overlay" id="overlay" aria-hidden="true"></div>
+    <aside class="drawer" id="drawer" aria-label="Site menu" aria-hidden="true">
+      <div class="drawer-head">
+        <a href="#" aria-label="Bespoke Architecture Studio home">
+          <svg class="logo" viewBox="0 0 256 256" fill="#1a1a1a" aria-hidden="true"><path d="M 144 256 L 27.598 256 L 144 139.598 Z M 256 207.5 L 200 256 L 200 56 L 0 56 L 48 0 L 256 0 Z M 0 204.402 L 0 112 L 92.402 112 Z"/></svg>
+        </a>
+        <button class="menu-close" id="closeMenu" type="button" aria-label="Close menu"><span></span><span></span></button>
+      </div>
+      <div class="menu-content">
+        <nav class="menu-links" aria-label="Menu links">
+          <a class="menu-link" href="#">Work</a>
+          <a class="menu-link" href="#">Index</a>
+          <a class="menu-link" href="#">Events</a>
+          <a class="menu-link" href="#">Projects</a>
+        </nav>
+        <a class="pill drawer-cta" href="#">Book a meeting</a>
+      </div>
+    </aside>
+
+    <section class="hero">
+      <h1>Bespoke Architecture<br>Studio</h1>
+      <p>The building you deserve has never been built before.</p>
+    </section>
+
+    <section class="marquee-section" aria-label="Architecture portfolio images">
+      <div class="marquee-viewport">
+        <div class="track" id="track"></div>
+      </div>
+      <div class="mask top" aria-hidden="true"><svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path fill="#fff" d="M0 0H1440V50C1440 50 1200 100 720 100C240 100 0 50 0 50V0Z"/></svg></div>
+      <div class="mask bottom" aria-hidden="true"><svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path fill="#fff" d="M0 100H1440V50C1440 50 1200 0 720 0C240 0 0 50 0 50V100Z"/></svg></div>
+    </section>
+
+    <section class="bottom-section">
+      <p>We design private residences and commercial spaces from a blank page. No templates, no repeated floorplans, no shortcuts.</p>
+      <div class="bottom-links"><a href="#">Book a meeting</a><a href="#">See Projects</a></div>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const imageUrls = [
+        'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260725_120544_94be5de4-0f4f-494c-bb78-c532290040a6.png&w=1920&q=85',
+        'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260725_120601_5c6e4705-b992-4227-9dff-9b000351c283.png&w=1920&q=85',
+        'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260725_120619_7bc65416-a3d7-4e8c-9929-743f233378fe.png&w=1920&q=85',
+        'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260725_120627_b40a97b0-c5fa-408c-a77e-dc8fa44f8584.png&w=1920&q=85',
+        'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260725_120635_515cde41-2dc6-48ce-a236-088a5bc74ca8.png&w=1920&q=85',
+        'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260725_120645_5a1170c6-145b-477b-abd2-f8620acccd8d.png&w=1920&q=85'
+      ];
+      const track = document.getElementById('track');
+      [...imageUrls, ...imageUrls].forEach((src) => {
+        const slide = document.createElement('div');
+        slide.className = 'slide';
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = '';
+        img.loading = 'lazy';
+        img.draggable = false;
+        slide.appendChild(img);
+        track.appendChild(slide);
+      });
+
+      const overlay = document.getElementById('overlay');
+      const drawer = document.getElementById('drawer');
+      const openButton = document.getElementById('openMenu');
+      const closeButton = document.getElementById('closeMenu');
+      let wasBodyOverflow = '';
+      function openMenu() {
+        wasBodyOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        overlay.classList.add('open');
+        drawer.classList.add('open');
+        overlay.setAttribute('aria-hidden', 'false');
+        drawer.setAttribute('aria-hidden', 'false');
+        openButton.setAttribute('aria-expanded', 'true');
+      }
+      function closeMenu() {
+        overlay.classList.remove('open');
+        drawer.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+        drawer.setAttribute('aria-hidden', 'true');
+        openButton.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = wasBodyOverflow;
+      }
+      openButton.addEventListener('click', openMenu);
+      closeButton.addEventListener('click', closeMenu);
+      overlay.addEventListener('click', closeMenu);
+      drawer.querySelectorAll('.menu-link, .drawer-head a, .drawer-cta').forEach((link) => link.addEventListener('click', closeMenu));
+      document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && drawer.classList.contains('open')) closeMenu(); });
+
+      let offset = 0;
+      let velocity = 0;
+      let dragging = false;
+      let dragStartX = 0;
+      let dragStartOffset = 0;
+      let previousX = 0;
+      let previousTime = 0;
+      let halfWidth = 0;
+      const SPEED = 0.8;
+      function measure() { halfWidth = track.scrollWidth / 2; }
+      function wrap() {
+        if (!halfWidth) return;
+        if (offset <= -halfWidth) offset += halfWidth;
+        if (offset > 0) offset -= halfWidth;
+      }
+      function animate() {
+        if (!dragging) {
+          if (Math.abs(velocity) > 0.1) { offset += velocity; velocity *= 0.95; }
+          else { velocity = 0; offset -= SPEED; }
+          wrap();
+        }
+        track.style.transform = `translate3d(${offset}px, 0, 0)`;
+        requestAnimationFrame(animate);
+      }
+      track.addEventListener('pointerdown', (event) => {
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        dragging = true;
+        velocity = 0;
+        dragStartX = event.clientX;
+        dragStartOffset = offset;
+        previousX = event.clientX;
+        previousTime = performance.now();
+        track.classList.add('dragging');
+        track.setPointerCapture(event.pointerId);
+      });
+      track.addEventListener('pointermove', (event) => {
+        if (!dragging) return;
+        const now = performance.now();
+        const dt = Math.max(1, now - previousTime);
+        velocity = ((event.clientX - previousX) / dt) * 16;
+        offset = dragStartOffset + (event.clientX - dragStartX);
+        wrap();
+        previousX = event.clientX;
+        previousTime = now;
+      });
+      function stopDragging(event) {
+        if (!dragging) return;
+        dragging = false;
+        track.classList.remove('dragging');
+        if (event && track.hasPointerCapture(event.pointerId)) track.releasePointerCapture(event.pointerId);
+      }
+      track.addEventListener('pointerup', stopDragging);
+      track.addEventListener('pointercancel', stopDragging);
+      window.addEventListener('resize', measure);
+      track.querySelectorAll('img').forEach((img) => img.addEventListener('load', measure, { once: true }));
+      measure();
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>
+
+

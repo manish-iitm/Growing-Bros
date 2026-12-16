@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AERIS Sky Homes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#0d1420;color:#fff;font-family:Poppins,system-ui,sans-serif;overflow:hidden;touch-action:none;cursor:grab}
+  body.grabbing{cursor:grabbing}
+  a{color:#fff;text-decoration:none;cursor:pointer;position:relative;font:500 13px/1 Poppins,sans-serif;padding-bottom:5px;white-space:nowrap}
+  a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#fff;transform-origin:right;transform:scaleX(0);transition:transform .5s}
+  a:hover::after{transform-origin:left;transform:scaleX(1)}
+
+  #c{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+  .shade-top{position:fixed;left:0;right:0;top:0;height:24%;background:linear-gradient(rgba(8,14,26,.42),rgba(8,14,26,0));pointer-events:none}
+  .shade-bot{position:fixed;left:0;right:0;bottom:0;height:44%;background:linear-gradient(to top,rgba(6,10,20,.6),rgba(6,10,20,0));pointer-events:none}
+
+  .rv{opacity:0;transform:translateY(16px);transition:opacity .9s,transform .9s cubic-bezier(.16,1,.3,1)}
+  .rv.on{opacity:1;transform:none}
+
+  .nav{position:fixed;top:0;left:0;right:0;padding:30px 6.5vw 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;z-index:5}
+  .links{display:flex;gap:clamp(18px,3vw,52px)}
+  .links.r{justify-content:flex-end}
+  .mark{text-align:center}
+  .mark .w{font-family:Marcellus,serif;font-size:clamp(30px,3.1vw,46px);letter-spacing:.2em;padding-left:.2em;line-height:1}
+  .mark .s{font:600 10px/1 Poppins,sans-serif;letter-spacing:.42em;padding-left:.42em;margin-top:6px}
+
+  .chap{position:fixed;left:4.2vw;bottom:clamp(26px,5.4vh,56px);z-index:4;max-width:70vw}
+  .rule{width:28px;height:1px;background:#fff;margin-bottom:14px}
+  .label{font:600 12px/1 Poppins,sans-serif;letter-spacing:.28em;text-transform:uppercase;transition:opacity .4s}
+  .label.hide{opacity:0}
+  .hl{margin:14px 0 0;font:700 clamp(44px,6.1vw,104px)/.98 Poppins,sans-serif;letter-spacing:-.035em;text-shadow:0 2px 30px rgba(0,0,0,.22)}
+  .clip{display:block;overflow:hidden;padding-bottom:.04em}
+  .ln{display:block;transition:transform .8s cubic-bezier(.77,0,.18,1)}
+  .clip+.clip .ln{transition-delay:.06s}
+  .hl.out .ln{transform:translateY(-110%)}
+  .hl.from .ln{transition:none;transform:translateY(110%)}
+
+  .cards{position:fixed;right:4.2vw;bottom:clamp(26px,5.4vh,56px);display:flex;gap:16px;align-items:flex-end;z-index:4}
+  .card{background:#fff;color:#121418;border-radius:20px;box-shadow:0 20px 50px -18px rgba(0,0,0,.45);transition:transform .4s cubic-bezier(.16,1,.3,1)}
+  .card:hover{transform:translateY(-4px)}
+  .card1{display:flex;align-items:center;gap:14px;padding:12px 14px 12px 12px;min-width:270px}
+  .th{width:96px;height:74px;border-radius:13px;object-fit:cover;flex:none;background:#222}
+  .txt{flex:1;min-width:0;transition:opacity .25s}
+  .txt.fx{opacity:0}
+  .next{font:600 10px/1 Poppins,sans-serif;letter-spacing:.22em;color:#9aa1ad}
+  .ttl{font:600 15px/1.2 Poppins,sans-serif;margin-top:6px}
+  .sub{font:400 11px/1.3 Poppins,sans-serif;color:#6b7280;margin-top:2px}
+  .arrow{width:24px;height:24px;border-radius:50%;background:#000;display:grid;place-items:center;flex:none;align-self:flex-start;transition:transform .3s}
+  .card1:hover .arrow{transform:translate(3px,-3px)}
+  .card2{padding:16px 22px;min-width:150px}
+  .hn{font:600 34px/1 Poppins,sans-serif;font-variant-numeric:tabular-nums}
+  .hn small{font-size:16px;margin-left:3px}
+  .hlab{font:400 12px/1 Poppins,sans-serif;color:#8b93a1;margin-top:8px}
+
+  .ruler{position:fixed;right:2.1vw;bottom:18vh;height:12vh;width:1px;z-index:4}
+  .ruler .line{position:absolute;top:0;bottom:0;right:0;width:1px;background:rgba(255,255,255,.55)}
+  .tk{position:absolute;right:0;width:6px;height:1px;background:rgba(255,255,255,.55)}
+  .tk.long{width:12px}
+  .tl{position:absolute;right:20px;transform:translateY(50%);font:500 11px/1 Poppins,sans-serif;white-space:nowrap}
+  .dot{position:absolute;right:-5px;width:11px;height:11px;border-radius:50%;background:#fff;transform:translateY(50%);box-shadow:0 0 12px 4px rgba(255,200,140,.55)}
+
+  .hint{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;z-index:4;transition:opacity .6s}
+  .hint.gone{opacity:0}
+  .hint span{font:600 11px/1 Poppins,sans-serif;letter-spacing:.3em;white-space:nowrap}
+  .wd{animation:drop 1.6s infinite}
+  @keyframes drop{0%{transform:translateY(0);opacity:1}70%{transform:translateY(9px);opacity:0}100%{transform:translateY(0);opacity:0}}
+
+  #loader{position:fixed;inset:0;background:#0d1420;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1s}
+  #loader.done{opacity:0;pointer-events:none}
+  .lw{font-family:Marcellus,serif;font-size:40px;letter-spacing:.2em;padding-left:.2em}
+  .bar{width:160px;height:1px;background:rgba(255,255,255,.2);margin-top:22px}
+  .bar i{display:block;height:1px;background:#fff;width:0;transition:width .3s}
+
+  @media (max-width:980px){ .hint{display:none} }
+  @media (max-width:760px){
+    .links{display:none}
+    .nav{grid-template-columns:1fr}
+    .ruler{display:none}
+    .hl{font-size:12vw}
+    .chap{bottom:150px;left:20px;right:20px;max-width:none}
+    .cards{left:20px;right:20px;bottom:20px;gap:10px}
+    .card1{min-width:0;flex:1;padding:10px}
+    .card2{padding:14px 16px}
+    .th{width:64px;height:52px}
+    .arrow{display:none}
+    .ttl,.sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="shade-top"></div>
+<div class="shade-bot"></div>
+
+<header class="nav rv">
+  <nav class="links"><a>Find Your Sky</a><a>Get in Touch</a></nav>
+  <div class="mark"><div class="w">AERIS</div><div class="s">SKY HOMES</div></div>
+  <nav class="links r"><a>Global Residences</a><a>View Projects</a></nav>
+</header>
+
+<section class="chap rv">
+  <div class="rule"></div>
+  <div class="label" id="lab">01 · The Tower</div>
+  <h1 class="hl" id="hl">
+    <span class="clip"><span class="ln" id="l1">Fall Into</span></span>
+    <span class="clip"><span class="ln" id="l2">the Sky</span></span>
+  </h1>
+</section>
+
+<div class="cards rv">
+  <a class="card card1" id="card1">
+    <img class="th" id="th" alt="">
+    <div class="txt" id="ctxt">
+      <div class="next">NEXT</div>
+      <div class="ttl" id="nt"></div>
+      <div class="sub" id="ns"></div>
+    </div>
+    <span class="arrow"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 8L8 2M3 2h5v5" stroke="#fff" stroke-width="1.6" fill="none"/></svg></span>
+  </a>
+  <div class="card card2">
+    <div class="hn"><span id="hn">0</span><small>m</small></div>
+    <div class="hlab">above sea level</div>
+  </div>
+</div>
+
+<div class="ruler rv" id="ruler">
+  <div class="dot" id="dot" style="bottom:0%"></div>
+</div>
+
+<div class="hint" id="hint">
+  <svg width="18" height="28" viewBox="0 0 18 28" fill="none" stroke="#fff" stroke-width="1.4">
+    <rect x="1" y="1" width="16" height="26" rx="8"/>
+    <circle class="wd" cx="9" cy="8" r="2" fill="#fff" stroke="none"/>
+  </svg>
+  <span>SCROLL TO DIVE IN</span>
+</div>
+
+<div id="loader">
+  <div class="lw">AERIS</div>
+  <div class="bar"><i id="bar"></i></div>
+</div>
+
+<script>
+(() => {
+  // ---------- Data ----------
+  const FILES = [
+    "hf_20261127_103446_39e5a1bc-2fa3-48d5-aca2-a97e1a815f3c.c4e94cc146d2bd7587499732b90e3a48c6e6bf4eda81f4b94c1fbc11d1091133.png",
+    "hf_20261127_103440_b28d0ac0-0910-4f65-b668-d4bead225635.ae3366e27f4bd0f5691e803b2db940b2de607c9ef66debcc00a132d3439c68eb.png",
+    "hf_20261127_103431_99a9afa1-01cb-4840-aad7-826a42cbdca4.8d2575e36404ef67ab4c740df8fab43a4ab592e17fa60c5f0c61754a92151584.png",
+    "hf_20261127_103423_26f27d31-ec6d-43d8-9693-74718fc3dc21.c0e8028a5e1a7932c7d5716afd6e325b214bf37e613ee9d7f902fdcbb1804e27.png",
+    "hf_20261127_103415_609887b7-dde0-4583-a14b-ba58b7be63c7.449711641320bf42bdb79b0f42f47568b22911a3dcf154028de8af86e34eb3ae.png",
+    "hf_20261127_103409_1673393f-ca7b-43a8-9cc5-d94b67b36524.f72ce73207e157336b216f5620f437129ee5502d0bc4f8f82c28ac20f49ba471.png",
+    "hf_20261127_102504_9eb4d1f7-b5ce-4c86-b953-9b9d9f4c1b26.0bdd8a1a3b8a34791211c38c9187ba9813ba6709dd31009cb92053db315871e8.png",
+    "hf_20261127_103401_c60a4fd1-b56c-4e70-b4ec-8f8d10eb5e78.6ba8af55c6b59d1142294bddb1b26efc7ab3b08b08db4339f8a65038553bf88e.png",
+    "hf_20261127_103353_3d928954-7c51-4e5b-b69c-53a088732844.9291bd559803c3f14e9454d749180306ef620f1a8ecdb260d2c3c201a1647d3f.png",
+    "hf_20261127_103346_2f9425fe-8f9f-4fcc-92c8-ff52e32a0fc5.b2d601c7813d50e33abe2983722ed2d3db7855a5495cd29c62c7b30975826580.png",
+    "hf_20261127_103341_d3c9bbae-afb7-4858-9d45-0d2966f5a494.77e889da7fa02ef020ce490799f7c168d77b41a7539742dfbf83355dbeee3329.png",
+    "hf_20261127_103334_00750ec4-99ed-4b5e-a538-550060a67502.041b258acf4a373dfbe53c5ac44a654dcd80383d29c7939abf345519b40901ad.png",
+    "hf_20261127_103328_5a5f7ff9-f244-4e6d-9875-728ec5388c05.0cb20612a8c336cb197200088b1c3589f7fb6b522fa6355201a35a5516983d1f.png",
+    "hf_20261127_103321_c14b5a5c-82b6-48a0-89d6-7f84708e7e04.aa8d0acc27b9dae373c13c542bed30a5aaaa5b69332244d10208d0fc60c47c49.png",
+    "hf_20261127_103315_e3640c3e-4a2e-4e6f-8254-16efdc1ff463.8716d8af271b7f31ae7de1345b2a7df5c90defc08410746e44b3bab85ce1bab1.png",
+    "hf_20261127_103307_a41621af-980c-4180-9232-e2fd9e3119e0.ed3c1bda28948abd99586c0602520bb8ad8cb91ae00aa2bba1f0ee631ba086dd.png",
+    "hf_20261127_103302_3256e3b1-c800-4a6c-95ad-eacaedc5b44b.6156a6d7066f14ce859f11559ab80dda1ee8d3b7ddbda19f96d7a60076e9e765.png",
+    "hf_20261127_103255_4a21f703-5572-4505-aaba-5ab6333c00d9.27ef53e9b4199e349b17d9325b049ee646599e1fd6fa536185a6e09107a7c32a.png",
+    "hf_20261127_103249_5386266d-8f7e-4c97-94fc-b062cefcfa59.8faffc69f496e4debdd710671edc619532e9d0ffcf0af30af5cb6d4527b1ad4f.png",
+    "hf_20261127_103243_ad090375-a654-4851-83b4-b26b90eb27a9.c20bc1fa80f64f1ad336ecccdf5310128a82e4bb437c0e94f17d511bcc4e274f.png",
+    "hf_20261127_103236_99475e3a-d4ab-47ca-9945-f4b21aafe62e.065f0039bffc1ab74730bf462418842af5a34e2fbae61f527a125293107a4569.png",
+    "hf_20261127_103223_6002d5b4-d51c-450c-87c1-44d5090bc5d4.9bc66429a612d621eb0c41221100b8027d8db0231bfbf6056d632f6ca8e9207c.png",
+    "hf_20261127_103216_3b404b5b-581b-417d-a05a-26545aa2f8bb.563cae22dc1bdb146848414e5136f84b815a9878b2091c7c6bc916b8740cb5e0.png",
+    "hf_20261127_103209_4170fd84-8e5c-47c9-b789-1f2d154d103a.f2e0f08b4230f4dbc7b8fc250295c9d88495baaddfd53a725369554cf5bc02b4.png",
+    "hf_20261127_103203_50a076f1-d8f7-40e4-ab36-0eb82f5fdbc9.116cbbde90a17ede5704100456896343237b0cda7696310feb04d9e04f9975c5.png",
+    "hf_20261127_103155_bc51a92b-9f5f-4af0-9fc6-84abfc30e1ca.24a7e1cea248c88bd56419b7619ce1db324349720799128b47a9a1898e0b1fa9.png",
+    "hf_20261127_103149_9c415bc5-709e-42e1-9ad3-5266a1a14cc6.cec9755c9e7b73f9212092dbbc0716c591380b7ea6d1a1d7aed4cff9d0ad6225.png",
+    "hf_20261127_103140_fce451c0-31d1-43c6-899f-b186b84224e3.b6b486a4dd3f5e09b0985d77506799e516b8871ada3a991c752678b0677158b7.png",
+    "hf_20261127_103134_58cdac9d-4ee1-404d-9d77-da1eec44a0b5.cfa4454e6b5afeddc7d0ca0f7b2fd783ac703d8846c7531c5803181ab0788e46.png",
+    "hf_20261127_103127_bb602cee-b9e9-4d89-9923-d93125f25a0b.75fd6e7123b61ba4f43dd4548837cf87a5461c4262b8e910d0c0fc5a32b55060.png",
+    "hf_20261127_103116_5b7a60c4-e3a1-4f13-82fc-37c5a6da17fd.afd28714cdcf654ce94fcc08e1f121975f0492bdcc64ee5e22f49a1d8c8ed594.png",
+    "hf_20261127_103107_57e9046f-b610-4bb7-9c04-b3913e47664c.b7fd69581b6795aa6e08d328111a4aa018e06a529704855abd447603fa5b6a41.png",
+    "hf_20261127_103100_88dafdaa-1c9d-4ecd-a103-c126598e53c1.64513799efced4d90c8377d5a497ba892f84b488a6851ee64127e6a07b6501ae.png"
+  ];
+  const CDN = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/";
+  const QUAL = {512:72, 1024:80, 2048:78, 4096:74};
+  const url = (i, w) => `https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(CDN + FILES[i])}&w=${w}&q=${QUAL[w]}`;
+
+  // [card title, card line, height in metres]
+  const PICS = [
+    ["Open Water","The city on the horizon",3],
+    ["The Bay","Skyline at golden hour",14],
+    ["The Waterfront","Riverside promenade",46],
+    ["AERIS Tower","52 floors of sky homes",150],
+    ["The Crown","Rooftop terrace, level 52",234],
+    ["Infinity Pool","Heated, 25 m, level 52",212],
+    ["Pool Pavilion","Sliding glass front",212],
+    ["Sky Lounge","Double-aspect living",212],
+    ["Travertine Portal","Lounge to dining",212],
+    ["Dining Room","A table for twelve",212],
+    ["Bronze Doors","Dining to gallery",212],
+    ["The Gallery","Art corridor",212],
+    ["Library Door","Bronze-edged stone",212],
+    ["The Library","Walnut shelving",212],
+    ["Suite Door","Library to suite",212],
+    ["Primary Suite","West-facing bedroom",212],
+    ["The Balcony","Open to the valley",212],
+    ["The Valley","Hills beyond the river",204],
+    ["The Hills","Vineyards and cypress",168],
+    ["Hilltop Estate","Cypress-lined drive",96],
+    ["Villa Aeris","Stone, oak and olive",44],
+    ["Front Door","Oak, three metres tall",42],
+    ["Entrance Hall","Limestone and iron",42],
+    ["Courtyard Door","Hall to courtyard",42],
+    ["The Courtyard","Reflecting pool",42],
+    ["The Loggia","Jasmine and lantern light",42],
+    ["Garden Salon","Vaulted plaster ceiling",42],
+    ["Garden Doors","Steel and glass",42],
+    ["Terraced Garden","Steps down to the water",30],
+    ["The Jetty","Lantern-lit timber",4],
+    ["Water Pavilion","Glass on the water",3],
+    ["Pavilion Lounge","Timber and linen",3],
+    ["Sea Window","Open to the horizon",3]
+  ];
+  const N = 33;
+  // water region per picture: [top, half-width, widening]
+  const WATER = {0:[.59,1,0], 1:[.675,1,0], 2:[.835,1,0], 5:[.735,.24,1.05]};
+  const CHAPS = [
+    ["01 · The Tower","Fall Into","the Sky"],
+    ["02 · The Hills","Follow","the Light"],
+    ["03 · The Villa","Every Door","Stands Open"],
+    ["04 · The Shore","Arrive at","the Water"]
+  ];
+  const chapterOf = i => i <= 16 ? 0 : i <= 20 ? 1 : i <= 27 ? 2 : 3;
+
+  const $ = id => document.getElementById(id);
+  const mod = (a, n) => ((a % n) + n) % n;
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  const sm = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---------- WebGL ----------
+  const canvas = $("c");
+  const gl = canvas.getContext("webgl2", {antialias:false, alpha:false});
+  if (!gl) {
+    document.body.innerHTML = '<p style="padding:40px;font-family:Poppins,sans-serif">This experience needs WebGL 2.</p>';
+    return;
+  }
+
+  const VS = `#version 300 es
+  void main(){
+    vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));
+    gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
+  }`;
+
+  const FS = `#version 300 es
+  precision highp float;
+  uniform sampler2D uT0; uniform sampler2D uT1; uniform sampler2D uT2;
+  uniform vec2 uRes;
+  uniform float uS0; uniform float uS1; uniform float uS2;
+  uniform float uE1; uniform float uE2;
+  uniform float uTime; uniform float uRip;
+  uniform vec4 uW0; uniform vec4 uW1; uniform vec4 uW2;
+  out vec4 o;
+
+  vec4 layer(sampler2D s, float side, float edge, vec4 w){
+    vec2 p = (gl_FragCoord.xy - uRes * 0.5) / side;
+    if (abs(p.x) > 0.5 || abs(p.y) > 0.5) return vec4(0.0);
+    float d = 0.5 - max(abs(p.x), abs(p.y));
+    float a = edge > 0.0 ? smoothstep(0.0, edge, d) : 1.0;
+    vec2 uv = vec2(p.x + 0.5, 0.5 - p.y);
+    float glint = 0.0;
+    if (w.w > 0.5 && uv.y > w.x) {
+      float hw = w.y + w.z * (uv.y - w.x) / (1.0 - w.x);
+      float dx = abs(uv.x - 0.5);
+      float inside = 1.0 - smoothstep(hw * 0.8, hw, dx);
+      float r = sin(uv.y * 1400.0 + uTime * 1.1) * sin(uv.y * 520.0 - uTime * 0.6);
+      uv.x += uRip * 0.5 * r * inside / side;
+      glint = uRip * inside * pow(max(r, 0.0), 6.0) * 0.04;
+    }
+    vec3 c = texture(s, uv, -0.5).rgb + glint;
+    return vec4(c, a);
+  }
+
+  void main(){
+    vec3 col = layer(uT0, uS0, 0.0, uW0).rgb;
+    vec4 c1 = layer(uT1, uS1, uE1, uW1);
+    col = mix(col, c1.rgb, c1.a);
+    vec4 c2 = layer(uT2, uS2, uE2, uW2);
+    col = mix(col, c2.rgb, c2.a);
+    o = vec4(clamp(col, 0.0, 1.0), 1.0);
+  }`;
+
+  function compile(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);
+  const U = {};
+  ["uT0","uT1","uT2","uRes","uS0","uS1","uS2","uE1","uE2","uTime","uRip","uW0","uW1","uW2"]
+    .forEach(n => U[n] = gl.getUniformLocation(prog, n));
+  gl.uniform1i(U.uT0, 0); gl.uniform1i(U.uT1, 1); gl.uniform1i(U.uT2, 2);
+  gl.bindVertexArray(gl.createVertexArray());
+
+  function resize() {
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    while (innerWidth * innerHeight * dpr * dpr > 9.5e6 && dpr > 0.5) dpr -= 0.25;
+    canvas.width = Math.round(innerWidth * dpr);
+    canvas.height = Math.round(innerHeight * dpr);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  function makeTex(img) {
+    const t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    return t;
+  }
+
+  // base[i]: 512 px texture, always kept. hi[i]: sharper {res, t} when present.
+  const base = new Array(N).fill(null);
+  const hi = new Array(N).fill(null);
+  const inflight = new Set();
+  const failedAt = new Array(N).fill(0);
+  const pick = i => (hi[i] && hi[i].t) || base[i];
+
+  // ---------- Loader ----------
+  let got = 0;
+  const bar = $("bar");
+  const loadBase = FILES.map((_, i) => new Promise(res => {
+    const im = new Image();
+    im.crossOrigin = "anonymous";
+    const done = () => { got++; bar.style.width = (got / N * 100) + "%"; res(); };
+    im.onload = () => { base[i] = makeTex(im); done(); };
+    im.onerror = done;
+    im.src = url(i, 512);
+  }));
+
+  // ---------- Ring distance & quality ----------
+  const dist = (i, fill) => { let d = mod(i - fill, N); return d > 16 ? d - N : d; };
+  const sharpRes = () => canvas.width > 1100 ? 4096 : canvas.width > 560 ? 2048 : 1024;
+  const wantRes = d => (d >= -1 && d <= 3) ? sharpRes() : (d >= -5 && d <= 9) ? 1024 : 0;
+
+  function loadHi(i, r) {
+    inflight.add(i);
+    const im = new Image();
+    im.crossOrigin = "anonymous";
+    im.onload = () => {
+      inflight.delete(i);
+      const old = hi[i];
+      hi[i] = { res: r, t: makeTex(im) };
+      if (old) gl.deleteTexture(old.t);
+    };
+    im.onerror = () => { inflight.delete(i); failedAt[i] = performance.now(); };
+    im.src = url(i, r);
+  }
+
+  function schedule(fill, now) {
+    if (inflight.size >= 3) return;
+    const fast = Math.abs(speed) > 1.4;
+    let best = -1, bestAbs = 99, bestRes = 0;
+    for (let i = 0; i < N; i++) {
+      const d = dist(i, fill);
+      const want = wantRes(d);
+      if (!want) continue;
+      const have = hi[i] ? hi[i].res : 0;
+      if (have >= want || inflight.has(i)) continue;
+      if (want >= 2048 && fast) continue;
+      if (now - failedAt[i] < 5000) continue;
+      if (Math.abs(d) < bestAbs) { bestAbs = Math.abs(d); best = i; bestRes = want; }
+    }
+    if (best >= 0) loadHi(best, bestRes);
+  }
+
+  function evict(fill) {
+    for (let i = 0; i < N; i++) {
+      const d = dist(i, fill);
+      if (hi[i] && (d > 5 || d < -3)) { gl.deleteTexture(hi[i].t); hi[i] = null; }
+    }
+  }
+
+  // ---------- Motion state ----------
+  const DRIFT = reduced ? 0 : 0.085;
+  let T = 4.1, speed = DRIFT, dir = 1, paused = false;
+
+  function push(d) {
+    speed = clamp(speed + d, -3.2, 3.2);
+    if (d) dir = d > 0 ? 1 : -1;
+    hideHint();
+  }
+  function step(dt) {
+    const target = paused ? 0 : DRIFT * dir;
+    const rate = Math.abs(speed) > DRIFT ? 1.6 : 0.8;
+    speed += (target - speed) * (1 - Math.exp(-rate * dt));
+    speed = clamp(speed, -3.2, 3.2);
+    T += speed * dt;
+  }
+
+  let hintHidden = false;
+  const hint = $("hint");
+  function hideHint() { if (!hintHidden) { hintHidden = true; hint.classList.add("gone"); } }
+
+  window.addEventListener("wheel", e => {
+    e.preventDefault();
+    let dy = e.deltaY;
+    if (e.deltaMode === 1) dy *= 16;
+    else if (e.deltaMode === 2) dy *= innerHeight;
+    push(clamp(dy, -240, 240) * 0.0022);
+  }, {passive: false});
+
+  let drag = null;
+  window.addEventListener("pointerdown", e => {
+    if (e.target.closest("a,.card")) return;
+    drag = {y: e.clientY};
+    document.body.classList.add("grabbing");
+  });
+  window.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const dy = e.clientY - drag.y;
+    drag.y = e.clientY;
+    if (dy) push(-dy * 0.008);
+  });
+  const endDrag = () => { drag = null; document.body.classList.remove("grabbing"); };
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
+
+  window.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown" || e.key === "PageDown") push(0.9);
+    else if (e.key === "ArrowUp" || e.key === "PageUp") push(-0.9);
+    else if (e.key === " ") { e.preventDefault(); paused = !paused; hideHint(); }
+  });
+
+  $("card1").addEventListener("click", e => { e.preventDefault(); push(1.5); });
+
+  // ---------- Interface ----------
+  let lastChap = -1, lastNext = -1, shownH = null;
+
+  function setChapter(c) {
+    const hl = $("hl"), lab = $("lab"), l1 = $("l1"), l2 = $("l2");
+    const [label, a, b] = CHAPS[c];
+    if (lastChap < 0) {
+      lab.textContent = label; l1.textContent = a; l2.textContent = b;
+      lastChap = c; return;
+    }
+    lastChap = c;
+    hl.classList.add("out");
+    lab.classList.add("hide");
+    setTimeout(() => {
+      lab.textContent = label; l1.textContent = a; l2.textContent = b;
+      hl.classList.add("from");
+      hl.classList.remove("out");
+      void hl.offsetWidth;
+      hl.classList.remove("from");
+      lab.classList.remove("hide");
+    }, 820);
+  }
+
+  function setNext(n) {
+    const ctx = $("ctxt");
+    const apply = () => {
+      $("nt").textContent = PICS[n][0];
+      $("ns").textContent = PICS[n][1];
+      $("th").src = url(n, 512);
+    };
+    if (lastNext < 0) { apply(); lastNext = n; return; }
+    lastNext = n;
+    ctx.classList.add("fx");
+    setTimeout(() => { apply(); ctx.classList.remove("fx"); }, 250);
+  }
+
+  function heightAt(k, f) {
+    const a = PICS[mod(k, N)][2], b = PICS[mod(k + 1, N)][2];
+    return a + (b - a) * sm(0, 1, f);
+  }
+
+  // Ruler ticks
+  const ruler = $("ruler");
+  for (let m = 0; m <= 240; m += 10) {
+    const pos = (m / 240 * 100) + "%";
+    const t = document.createElement("div");
+    t.className = "tk" + (m % 60 === 0 ? " long" : "");
+    t.style.bottom = pos;
+    ruler.appendChild(t);
+    if (m % 60 === 0) {
+      const l = document.createElement("div");
+      l.className = "tl";
+      l.style.bottom = pos;
+      l.textContent = m + " m";
+      ruler.appendChild(l);
+    }
+  }
+  const dotEl = $("dot"), hnEl = $("hn");
+
+  // ---------- Render ----------
+  function render(k, f, ki, kb, kc, now) {
+    const M = Math.max(canvas.width, canvas.height);
+    const S0 = M * Math.pow(2, f);
+    const wv = i => WATER[i] ? [WATER[i][0], WATER[i][1], WATER[i][2], 1] : [0, 0, 0, 0];
+    gl.uniform2f(U.uRes, canvas.width, canvas.height);
+    gl.uniform1f(U.uS0, S0);
+    gl.uniform1f(U.uS1, S0 / 2);
+    gl.uniform1f(U.uS2, S0 / 4);
+    gl.uniform1f(U.uE1, 0.03 * (1 - sm(0.72, 1, f)));
+    gl.uniform1f(U.uE2, 0.03);
+    gl.uniform1f(U.uTime, now / 1000);
+    gl.uniform1f(U.uRip, reduced ? 0 : 1);
+    gl.uniform4f(U.uW0, ...wv(ki));
+    gl.uniform4f(U.uW1, ...wv(kb));
+    gl.uniform4f(U.uW2, ...wv(kc));
+
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, pick(ki));
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, pick(kb));
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, pick(kc));
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  // ---------- Frame loop ----------
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    step(dt);
+
+    const k = Math.floor(T), f = T - k;
+    const ki = mod(k, N), kb = mod(k + 1, N), kc = mod(k + 2, N);
+    const fill = f < 0.5 ? ki : kb;
+    const next = mod(fill + 1, N);
+
+    const chap = chapterOf(fill);
+    if (chap !== lastChap) setChapter(chap);
+    if (next !== lastNext) setNext(next);
+
+    const hTarget = heightAt(k, f);
+    shownH = shownH === null ? hTarget : shownH + (hTarget - shownH) * (1 - Math.exp(-8 * dt));
+    hnEl.textContent = Math.round(shownH);
+    dotEl.style.bottom = (clamp(shownH / 240, 0, 1) * 100) + "%";
+
+    render(k, f, ki, kb, kc, now);
+    evict(fill);
+    schedule(fill, now);
+    requestAnimationFrame(frame);
+  }
+
+  // ---------- Start ----------
+  Promise.all(loadBase).then(() => {
+    const loader = $("loader");
+    loader.classList.add("done");
+    setTimeout(() => loader.remove(), 1000);
+    document.querySelectorAll(".rv").forEach((el, i) => {
+      el.style.transitionDelay = (0.15 * i) + "s";
+      setTimeout(() => el.classList.add("on"), 1000);
+    });
+    last = performance.now();
+    requestAnimationFrame(frame);
+  });
+})();
+</script>
+</body>
+</html>

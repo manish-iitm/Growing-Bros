@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verane — Invest in Skyline</title>
+<style>
+/* ---------- fonts ---------- */
+@font-face{font-family:'Poppins';src:url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLDz8Z1xlFQ.woff2) format('woff2');font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:'Poppins';src:url(https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Poppins';src:url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLGT9Z1xlFQ.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Poppins';src:url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Pinyon Script';src:url(https://fonts.gstatic.com/s/pinyonscript/v24/6xKpdSJbL9-e9LuoeQiDRQR8WOXaOg.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Outfit';src:url(https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtq.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+
+/* ---------- tokens ---------- */
+:root{
+  --sky:#6372c8;
+  --room:#151f3f;
+  --s:1;
+  --travel:0px;
+  --sheet:none;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#151f3f;color:#fff}
+body{font-family:'Poppins',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,svg,video,canvas{display:block}
+
+/* ---------- nav ---------- */
+header.nav{position:fixed;left:0;top:0;width:100%;height:0;z-index:20;opacity:0}
+header.nav > *{position:absolute;white-space:nowrap}
+.logo{font-family:'Poppins',system-ui,sans-serif;font-weight:600;
+  font-size:max(14px,calc(22px * var(--s)));letter-spacing:.12em}
+.pill{display:flex;align-items:center;gap:calc(4px * var(--s));
+  padding:calc(5px * var(--s));border-radius:999px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.pill a{font-weight:400;font-size:max(11px,calc(15px * var(--s)));
+  padding:calc(10px * var(--s)) calc(20px * var(--s));line-height:1.1;border-radius:999px}
+.pill a.active{background:#fff;color:#2b2a52}
+header.nav.phone .pill a{font-size:max(11.5px,calc(12px * var(--s)));
+  padding:calc(8px * var(--s)) max(9px,calc(11px * var(--s)))}
+.eng{display:flex;align-items:center;gap:calc(8px * var(--s));
+  font-weight:400;font-size:max(11px,calc(15px * var(--s)))}
+.eng svg{width:max(16px,calc(24px * var(--s)));height:max(16px,calc(24px * var(--s)))}
+.signup{background:#fff;color:#2b2a52;font-weight:400;
+  font-size:max(11px,calc(15px * var(--s)));
+  padding:calc(12px * var(--s)) calc(21px * var(--s));border-radius:999px;line-height:1.1}
+
+/* ---------- story / stage ---------- */
+main#story{position:relative;height:calc(100vh + var(--travel))}
+div.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#6372c8}
+@supports (height:100svh){ div.stage{height:100svh} }
+
+/* ---------- transformed layers ---------- */
+#view,#head,#tower,#script,.shade,#room,#build,#para,.card{
+  position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+
+/* ---------- view layer ---------- */
+.sky{position:absolute;
+  background:linear-gradient(to bottom,
+    rgb(98,115,201) 0%,
+    rgb(98,115,201) 61.8125%,
+    rgb(103,118,203) 63.1875%,
+    rgb(110,121,206) 64.625%,
+    rgb(117,124,208) 66.0625%,
+    rgb(125,127,210) 67.5%,
+    rgb(133,131,211) 68.9375%,
+    rgb(141,134,211) 70.375%,
+    rgb(148,136,212) 71.8125%,
+    rgb(156,139,212) 73.25%,
+    rgb(165,142,210) 74.6875%,
+    rgb(175,144,208) 76.125%,
+    rgb(187,148,204) 77.5625%,
+    rgb(196,150,199) 79%,
+    rgb(204,153,195) 80.4375%,
+    rgb(210,154,189) 81.875%,
+    rgb(215,155,184) 83.25%,
+    rgb(220,155,178) 84.75%,
+    rgb(224,152,171) 86.1875%,
+    rgb(227,148,163) 87.5625%,
+    rgb(227,148,163) 100%)}
+#heroImg{position:absolute;display:block;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 61%,#000 65.2%);
+  mask-image:linear-gradient(to bottom,transparent 61%,#000 65.2%)}
+#heroVid{position:absolute;object-fit:fill;opacity:0;transition:opacity .4s linear}
+#heroVid.on{opacity:1}
+
+/* ---------- headline ---------- */
+#head{width:100%;height:0}
+#word{position:absolute;font-family:'Outfit',system-ui,sans-serif;font-weight:330;
+  color:#fff;line-height:1;letter-spacing:0;white-space:nowrap;transform-origin:0 0}
+
+/* ---------- tower ---------- */
+#tower img{position:absolute;display:block;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2048 1360' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='14'/%3E%3C/filter%3E%3C/defs%3E%3Cpolygon points='978,1222 986,1150 990,700 994,420 990,340 994,316 1054,316 1058,340 1062,420 1065,1000 1068,1200 1074,1222' fill='white'/%3E%3Cellipse cx='1024' cy='322' rx='62' ry='38' fill='white' filter='url(%23b)'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2048 1360' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='14'/%3E%3C/filter%3E%3C/defs%3E%3Cpolygon points='978,1222 986,1150 990,700 994,420 990,340 994,316 1054,316 1058,340 1062,420 1065,1000 1068,1200 1074,1222' fill='white'/%3E%3Cellipse cx='1024' cy='322' rx='62' ry='38' fill='white' filter='url(%23b)'/%3E%3C/svg%3E");
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+
+/* ---------- script ---------- */
+#script{font-family:'Pinyon Script',cursive;font-weight:400;color:#fff;
+  line-height:1;white-space:nowrap}
+
+/* ---------- phone scrim ---------- */
+.shade{display:none;left:0;top:auto;bottom:0;width:100%;height:34%;
+  background:linear-gradient(to top,rgba(30,20,60,.55),transparent);
+  opacity:0;pointer-events:none}
+div.stage.phone .shade{display:block}
+
+/* ---------- room layer ---------- */
+#room{opacity:0;background:linear-gradient(to bottom,transparent 75%,#4a3d6a 75%)}
+#room::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:6000px;background:#151f3f}
+#room::after{content:'';position:absolute;left:0;right:0;top:100%;height:4000px;
+  background:linear-gradient(#4a3d6a,#2e2850 900px,#221d40)}
+#room .ext{position:absolute;top:0;bottom:0;width:4000px;
+  background:linear-gradient(#151f3f,#121b3b 58%,#272548 61%,#4a3d6a)}
+#room .extL{right:100%}
+#room .extR{left:100%}
+#roomCv{position:absolute;left:0;top:0;width:100%;height:100%;
+  -webkit-mask-image:linear-gradient(to bottom,#000 86%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 86%,transparent 100%)}
+
+/* ---------- build block ---------- */
+#build{display:flex;align-items:center;gap:calc(28px * var(--s))}
+#build .thumb{position:relative;flex:none;
+  width:calc(121px * var(--s));height:calc(95px * var(--s));
+  border-radius:calc(14px * var(--s));
+  background-image:var(--sheet);
+  background-size:205% 205%;background-position:2% 2%;background-repeat:no-repeat;
+  box-shadow:0 calc(6px * var(--s)) calc(18px * var(--s)) rgba(30,20,70,.35)}
+#build .play{position:absolute;left:50%;top:50%;
+  width:calc(34px * var(--s));height:calc(38px * var(--s));
+  transform:translate(-40%,-50%)}
+#build .txt{font-weight:300;font-size:max(18px,calc(36px * var(--s)));line-height:1.06}
+div.stage.phone #build .thumb{width:calc(76px * var(--s));height:calc(60px * var(--s))}
+div.stage.phone #build .txt{font-size:max(20px,calc(26px * var(--s)))}
+
+/* ---------- paragraph ---------- */
+#para{font-weight:300;font-size:max(11px,calc(13.4px * var(--s)));line-height:1.45}
+#para span{display:block;white-space:nowrap}
+#para.wrap span{display:inline;white-space:normal}
+div.stage.phone #para{font-size:max(12px,calc(12.5px * var(--s)))}
+
+/* ---------- cards ---------- */
+.card{--cs:var(--s);--ph:1;
+  background:#fff;width:calc(266px * var(--cs));
+  border-radius:calc(24px * var(--cs));
+  padding:calc(12px * var(--cs)) calc(12px * var(--cs)) calc(18px * var(--cs));
+  box-shadow:0 calc(14px * var(--cs)) calc(40px * var(--cs)) rgba(8,10,40,.35)}
+.card .photo{height:calc(150px * var(--cs) * var(--ph));
+  border-radius:calc(18px * var(--cs));
+  background-image:var(--sheet);background-size:205% 205%;background-repeat:no-repeat}
+.card .row{display:flex;justify-content:space-between;align-items:center;
+  gap:calc(8px * var(--cs));
+  padding:calc(9px * var(--cs)) calc(6px * var(--cs)) 0}
+.card .ti{display:flex;flex-direction:column;min-width:0}
+.card .t{font-weight:500;font-size:max(12px,calc(14px * var(--cs)));
+  color:#24233a;white-space:nowrap;line-height:1.25}
+.card .st{font-weight:400;font-size:max(11px,calc(12.5px * var(--cs)));
+  color:#a3a2b3;white-space:nowrap;line-height:1.25}
+.card .pr{font-weight:400;font-size:max(12px,calc(16px * var(--cs)));
+  color:#8e8da0;padding-left:calc(12px * var(--cs));
+  border-left:1px solid #e6e5ee;line-height:2;white-space:nowrap}
+.card .specs{display:flex;gap:calc(22px * var(--cs));
+  padding:calc(10px * var(--cs)) calc(6px * var(--cs)) 0;
+  font-weight:400;font-size:max(11px,calc(12px * var(--cs)));color:#55546a}
+.card .spec{display:flex;align-items:center;gap:calc(5px * var(--cs));white-space:nowrap}
+.card .spec svg{width:max(13px,calc(16px * var(--cs)));
+  height:max(13px,calc(16px * var(--cs)));flex:none;
+  stroke:#9c9bb0;fill:none;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round}
+.card.compact .row{flex-direction:column;align-items:flex-start;gap:0}
+.card.compact .pr{border-left:none;padding-left:0;line-height:1.35}
+.card.compact .specs{gap:max(7px,calc(16px * var(--cs)))}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="logo" id="logo" href="#">VERANE</a>
+  <nav class="pill" id="pill">
+    <a href="#" class="active">Home</a>
+    <a href="#">About Us</a>
+    <a href="#">Property List</a>
+    <a href="#">Contact Us</a>
+  </nav>
+  <span class="eng" id="eng">Eng
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+      <circle cx="12" cy="12" r="9.5"/>
+      <ellipse cx="12" cy="12" rx="4.2" ry="9.5"/>
+      <line x1="2.5" y1="12" x2="21.5" y2="12"/>
+      <line x1="3.7" y1="7.6" x2="20.3" y2="7.6"/>
+      <line x1="3.7" y1="16.4" x2="20.3" y2="16.4"/>
+    </svg>
+  </span>
+  <a class="signup" id="signup" href="#">Sign up</a>
+</header>
+
+<main id="story">
+  <div class="stage" id="stage">
+
+    <div id="view">
+      <div class="sky"></div>
+      <img id="heroImg" crossorigin="anonymous" alt="">
+      <video id="heroVid" muted loop playsinline preload="auto" crossorigin="anonymous" aria-hidden="true"></video>
+    </div>
+
+    <div id="head"><span id="word">SKYLINE</span></div>
+
+    <div id="tower"><img id="towerImg" crossorigin="anonymous" alt=""></div>
+
+    <span id="script">Invest in</span>
+
+    <div class="shade"></div>
+
+    <div id="room">
+      <span class="ext extL"></span>
+      <span class="ext extR"></span>
+      <canvas id="roomCv" width="2048" height="1360"></canvas>
+    </div>
+
+    <div id="build">
+      <div class="thumb">
+        <svg class="play" viewBox="0 0 34 38">
+          <path d="M5 4 L29 19 L5 34 Z" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="txt">Shape Your<br>Future.</div>
+    </div>
+
+    <div id="para">
+      <span>Discover remarkable homes and towers set over a calm lit harbor,</span>
+      <span>from quiet garden villas to lofty sky suites with sweeping views. A</span>
+      <span>calm advisor guides you from the very first visit to the final</span>
+      <span>key, so you find the place that fits.</span>
+    </div>
+
+    <article class="card">
+      <div class="photo" style="background-position:1% 1%"></div>
+      <div class="row">
+        <div class="ti"><div class="t">Lumen Gardens</div><div class="st">Soft Modern Retreats</div></div>
+        <span class="pr">$412,000</span>
+      </div>
+      <div class="specs">
+        <span class="spec"><svg viewBox="0 0 24 24"><path d="M3 19v-6h18v6"/><path d="M3 13V7h7v6"/><circle cx="6.2" cy="9.6" r="1.3"/></svg>3</span>
+        <span class="spec"><svg viewBox="0 0 24 24"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3Z"/><path d="M7.5 12V6.5a2 2 0 0 1 4 0"/></svg>2</span>
+        <span class="spec"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M10 20v-5h4v5"/></svg>180 m²</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="photo" style="background-position:99% 1%"></div>
+      <div class="row">
+        <div class="ti"><div class="t">Maple Terrace</div><div class="st">Classic Family House</div></div>
+        <span class="pr">$528,000</span>
+      </div>
+      <div class="specs">
+        <span class="spec"><svg viewBox="0 0 24 24"><path d="M3 19v-6h18v6"/><path d="M3 13V7h7v6"/><circle cx="6.2" cy="9.6" r="1.3"/></svg>4</span>
+        <span class="spec"><svg viewBox="0 0 24 24"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3Z"/><path d="M7.5 12V6.5a2 2 0 0 1 4 0"/></svg>3</span>
+        <span class="spec"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M10 20v-5h4v5"/></svg>240 m²</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="photo" style="background-position:1% 99%"></div>
+      <div class="row">
+        <div class="ti"><div class="t">Cedar Hollows</div><div class="st">Timber Glass Cottage</div></div>
+        <span class="pr">$365,000</span>
+      </div>
+      <div class="specs">
+        <span class="spec"><svg viewBox="0 0 24 24"><path d="M3 19v-6h18v6"/><path d="M3 13V7h7v6"/><circle cx="6.2" cy="9.6" r="1.3"/></svg>2</span>
+        <span class="spec"><svg viewBox="0 0 24 24"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3Z"/><path d="M7.5 12V6.5a2 2 0 0 1 4 0"/></svg>2</span>
+        <span class="spec"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M10 20v-5h4v5"/></svg>150 m²</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="photo" style="background-position:99% 99%"></div>
+      <div class="row">
+        <div class="ti"><div class="t">Rosewood Lane</div><div class="st">Twilight Stone Manor</div></div>
+        <span class="pr">$486,000</span>
+      </div>
+      <div class="specs">
+        <span class="spec"><svg viewBox="0 0 24 24"><path d="M3 19v-6h18v6"/><path d="M3 13V7h7v6"/><circle cx="6.2" cy="9.6" r="1.3"/></svg>4</span>
+        <span class="spec"><svg viewBox="0 0 24 24"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3Z"/><path d="M7.5 12V6.5a2 2 0 0 1 4 0"/></svg>3</span>
+        <span class="spec"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M10 20v-5h4v5"/></svg>260 m²</span>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<script>
+(function(){
+'use strict';
+
+/* =========================================================
+   element refs
+   ========================================================= */
+const ROOT   = document.documentElement;
+const stage  = document.getElementById('stage');
+const story  = document.getElementById('story');
+const nav    = document.getElementById('nav');
+const logo   = document.getElementById('logo');
+const pill   = document.getElementById('pill');
+const eng    = document.getElementById('eng');
+const signup = document.getElementById('signup');
+const view   = document.getElementById('view');
+const heroImg= document.getElementById('heroImg');
+const heroVid= document.getElementById('heroVid');
+const head   = document.getElementById('head');
+const word   = document.getElementById('word');
+const tower  = document.getElementById('tower');
+const towerImg=document.getElementById('towerImg');
+const scriptEl=document.getElementById('script');
+const shade  = document.querySelector('.shade');
+const room   = document.getElementById('room');
+const roomCv = document.getElementById('roomCv');
+const build  = document.getElementById('build');
+const para   = document.getElementById('para');
+const cards  = Array.prototype.slice.call(document.querySelectorAll('.card'));
+const sky    = document.querySelector('.sky');
+
+/* =========================================================
+   assets
+   ========================================================= */
+const P = (u,w)=>'https://images.higgs.ai/?default=1&output=webp&url='+encodeURIComponent(u)+'&w='+w+'&q=85';
+const CDN = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
+const HERO_URL  = P(CDN+'hf_20261119_114206_b326116b-1b08-4b0a-95c7-e0b20c6986ee.png', 2048);
+const ROOM_URL  = P(CDN+'hf_20261119_114205_7235737c-137f-49d3-b967-ff0d65b5c4d3.png', 2048);
+const SHEET_URL = P(CDN+'hf_20261119_114207_afc537ef-59b8-44f3-bea8-6e64ae6af08f.png', 1400);
+const VID_URL   = CDN+'hf_20261119_131845_acb065cd-9dea-4e18-8f20-1d2634228a92.mp4';
+
+ROOT.style.setProperty('--sheet','url("'+SHEET_URL+'")');
+
+heroImg.src = HERO_URL;
+towerImg.src= HERO_URL;
+heroVid.src = VID_URL;
+heroVid.muted = true;
+
+/* =========================================================
+   helpers
+   ========================================================= */
+const clamp = (v,a,b)=> v<a?a:(v>b?b:v);
+const lerp  = (a,b,t)=> a+(b-a)*t;
+
+function win(t,a,b){ return clamp((t-a)/(b-a),0,1); }
+
+function cubicBezier(p1x,p1y,p2x,p2y){
+  const cx=3*p1x, bx=3*(p2x-p1x)-cx, ax=1-cx-bx;
+  const cy=3*p1y, by=3*(p2y-p1y)-cy, ay=1-cy-by;
+  const sx=t=>((ax*t+bx)*t+cx)*t;
+  const sy=t=>((ay*t+by)*t+cy)*t;
+  const dx=t=>(3*ax*t+2*bx)*t+cx;
+  return function(x){
+    if(x<=0) return 0;
+    if(x>=1) return 1;
+    let t=x, lo=0, hi=1;
+    for(let i=0;i<14;i++){
+      const v = sx(t)-x;
+      if(Math.abs(v)<1e-7) return sy(t);
+      if(v>0) hi=t; else lo=t;
+      const d = dx(t);
+      let nt = Math.abs(d)>1e-7 ? t - v/d : (lo+hi)/2;
+      if(!(nt>lo && nt<hi)) nt = (lo+hi)/2;
+      t = nt;
+      if(hi-lo<1e-9) break;
+    }
+    return sy(t);
+  };
+}
+
+/* monotone cubic (Fritsch–Carlson) */
+function monotoneCubic(xs,ys){
+  const n=xs.length;
+  const d=new Array(n-1);
+  for(let i=0;i<n-1;i++) d[i]=(ys[i+1]-ys[i])/(xs[i+1]-xs[i]);
+  const m=new Array(n);
+  m[0]=d[0]; m[n-1]=d[n-2];
+  for(let i=1;i<n-1;i++){
+    m[i] = (d[i-1]*d[i] <= 0) ? 0 : (d[i-1]+d[i])/2;
+  }
+  for(let i=0;i<n-1;i++){
+    if(d[i]===0){ m[i]=0; m[i+1]=0; }
+    else{
+      const a=m[i]/d[i], b=m[i+1]/d[i];
+      const h=Math.sqrt(a*a+b*b);
+      if(h>3){ const k=3/h; m[i]=k*a*d[i]; m[i+1]=k*b*d[i]; }
+    }
+  }
+  return function(x){
+    if(x<=xs[0]) return ys[0];
+    if(x>=xs[n-1]) return ys[n-1];
+    let i=0;
+    while(i<n-2 && x>xs[i+1]) i++;
+    const h=xs[i+1]-xs[i];
+    const t=(x-xs[i])/h, t2=t*t, t3=t2*t;
+    const h00=2*t3-3*t2+1, h10=t3-2*t2+t, h01=-2*t3+3*t2, h11=t3-t2;
+    return h00*ys[i] + h10*h*m[i] + h01*ys[i+1] + h11*h*m[i+1];
+  };
+}
+
+/* =========================================================
+   easing presets
+   ========================================================= */
+const panEase   = cubicBezier(.45,.6,.65,1);
+const riseE1    = cubicBezier(.08,.9,.45,.95);
+const riseE2    = cubicBezier(.45,0,.55,1);
+const navEase   = cubicBezier(.33,0,.2,1);
+const titleEase = cubicBezier(.3,.15,.2,1);
+const buildEase = cubicBezier(.25,.75,.2,1);
+const exitEase  = cubicBezier(.5,0,.75,.4);
+const pushEase  = cubicBezier(.45,0,.55,1);
+
+/* pull-back keyframes */
+const LS_FN = monotoneCubic(
+  [9.0, 9.2, 9.5, 9.8, 10.1, 10.4, 10.63, 10.8, 10.97, 11.1, 11.3],
+  [1.93,1.749,1.526,1.253,0.956,0.642,0.358,0.166,0.058,0,0]
+);
+
+/* =========================================================
+   text metrics
+   ========================================================= */
+const mc = document.createElement('canvas').getContext('2d');
+
+function measure(font, text){
+  mc.font = font;
+  const m = mc.measureText(text);
+  const aL = m.actualBoundingBoxLeft   != null ? m.actualBoundingBoxLeft   : 0;
+  const aR = m.actualBoundingBoxRight  != null ? m.actualBoundingBoxRight  : m.width;
+  const aA = m.actualBoundingBoxAscent != null ? m.actualBoundingBoxAscent : 70;
+  const aD = m.actualBoundingBoxDescent!= null ? m.actualBoundingBoxDescent: 0;
+  const fA = m.fontBoundingBoxAscent   != null ? m.fontBoundingBoxAscent   : aA;
+  const fD = m.fontBoundingBoxDescent  != null ? m.fontBoundingBoxDescent  : aD;
+  return { aL, aR, aA, aD, fA, fD, w:m.width };
+}
+
+/* =========================================================
+   layout state
+   ========================================================= */
+let W=0,H=0,s=1,phone=false;
+let sc=0,pw=0,ph=0,ox=0,oy=0;
+let g={x:0,y:0,w:0,h:0};
+let sEnd=1;
+let navBottom=0;
+let gyEnd=0;
+let cardGridTop=0;
+let cardState=[];
+let scrollRange=1;
+
+const HEAD_FONT = '330 100px Outfit';
+const SCRIPT_FONT = '400 100px "Pinyon Script"';
+
+function setBox(el,x,y,w,h){
+  el.style.left=x+'px'; el.style.top=y+'px';
+  el.style.width=w+'px'; el.style.height=h+'px';
+}
+
+/* =========================================================
+   layout
+   ========================================================= */
+function layout(){
+  W = window.innerWidth;
+  H = stage.clientHeight;
+  if(!W || !H) return;
+
+  phone = H > 1.15*W;
+  s = phone
+      ? Math.min(W/390, H/700, 1.9)
+      : clamp(Math.min(W/1440, H/900), 0.62, 1.35);
+
+  ROOT.style.setProperty('--s', String(s));
+  ROOT.style.setProperty('--travel', (3.4*window.innerHeight)+'px');
+  stage.classList.toggle('phone', phone);
+  nav.classList.toggle('phone', phone);
+
+  sc = Math.max(W/2048, H/1360);
+  pw = 2048*sc; ph = 1360*sc;
+  ox = (W-pw)/2; oy = (H-ph)/2;
+
+  setBox(heroImg,  ox, oy,            pw, ph);
+  setBox(towerImg, ox, oy,            pw, ph);
+  setBox(heroVid,  ox, oy+208*sc,     pw, 1152*sc);
+  setBox(sky,      ox, oy-0.6*ph,     pw, 1.6*ph);
+
+  g = { x: ox+1025*sc, y: oy+561.5*sc, w: 1004*sc, h: 773*sc };
+  sEnd = phone ? Math.min(1, 0.92*W/g.w) : 1;
+
+  room.style.width = pw+'px';
+  room.style.height= ph+'px';
+
+  layoutNav();
+  layoutText();
+  layoutCards();
+
+  gyEnd = phone
+    ? Math.max(
+        Math.min(g.y, cardGridTop - 6*s - (860-561.5)*sc*sEnd),
+        navBottom + 10*s + g.h*sEnd/2
+      )
+    : g.y;
+
+  scrollRange = Math.max(1, story.getBoundingClientRect().height - H);
+}
+
+/* ---------- nav ---------- */
+function layoutNav(){
+  if(!phone){
+    const y = H*67/1012;
+
+    logo.style.left='auto'; logo.style.right='auto';
+    logo.style.left = (W*93/1418)+'px';
+    logo.style.top  = y+'px';
+    logo.style.transform='translateY(-50%)';
+
+    pill.style.left='50%'; pill.style.right='auto';
+    pill.style.top = y+'px';
+    pill.style.transform='translate(-50%,-50%)';
+
+    signup.style.left='auto';
+    signup.style.right = (W*92/1418)+'px';
+    signup.style.top = y+'px';
+    signup.style.transform='translateY(-50%)';
+
+    const suW = signup.getBoundingClientRect().width;
+    const engR = Math.max(W*216/1418, W*92/1418 + suW + 16*s);
+    eng.style.left='auto';
+    eng.style.right = engR+'px';
+    eng.style.top = y+'px';
+    eng.style.transform='translateY(-50%)';
+  } else {
+    const top = 18*s;
+
+    signup.style.left='auto';
+    signup.style.right = (20*s)+'px';
+    signup.style.top = top+'px';
+    signup.style.transform='none';
+
+    const suR = signup.getBoundingClientRect();
+    const cy = suR.top + suR.height/2;
+
+    logo.style.right='auto';
+    logo.style.left = (20*s)+'px';
+    logo.style.top = cy+'px';
+    logo.style.transform='translateY(-50%)';
+
+    eng.style.left='auto';
+    eng.style.right = (20*s + suR.width + 14*s)+'px';
+    eng.style.top = cy+'px';
+    eng.style.transform='translateY(-50%)';
+
+    pill.style.left='50%'; pill.style.right='auto';
+    pill.style.top = (suR.bottom + 12*s)+'px';
+    pill.style.transform='translate(-50%,0)';
+  }
+
+  navBottom = 0;
+  const items = [logo,pill,eng,signup];
+  for(let i=0;i<items.length;i++){
+    const r = items[i].getBoundingClientRect();
+    if(r.bottom > navBottom) navBottom = r.bottom;
+  }
+  if(navBottom < 0) navBottom = 0;
+}
+
+/* ---------- headline + script ---------- */
+function layoutText(){
+  const mW = measure(HEAD_FONT, 'SKYLINE');
+  const capRatio = mW.aA/100;
+
+  const mS = measure(SCRIPT_FONT, 'Invest in');
+  const sInkW = (mS.aL + mS.aR);       // at 100px
+  const sInkH = (mS.aA + mS.aD);       // at 100px
+
+  let wordW, cap, inkLeft, capTop;
+  let scriptInkW, scriptLeft, scriptInkTop;
+
+  if(phone){
+    /* build block first */
+    build.style.left = (20*s)+'px';
+    build.style.top  = (navBottom + 20*s)+'px';
+    build.style.transform = 'translateY(0px)';
+
+    const stR = stage.getBoundingClientRect();
+    const bR  = build.getBoundingClientRect();
+    const buildBottom = bR.bottom - stR.top;
+
+    scriptInkTop = buildBottom + 20*s;
+    scriptInkW   = Math.min(W*0.5, 260*s);
+    scriptLeft   = 20*s;
+
+    const sFontSize = 100*scriptInkW/sInkW;
+    const inkH = sInkH*sFontSize/100;
+
+    wordW   = W - 40*s;
+    cap     = wordW*150/1303;
+    inkLeft = 20*s;
+    capTop  = scriptInkTop + inkH*1.04;
+  } else {
+    wordW = W*1303/1440;
+    cap   = Math.min(150*H/900*1.22, wordW*150/1303);
+    wordW = Math.min(wordW, cap*1303/150*1.25);
+    inkLeft = W*70/1440;
+    capTop  = H*446/900;
+
+    scriptInkW = Math.min(W*406/1440, wordW*406/1303);
+    scriptLeft = W*73/1440;
+
+    const sFontSize0 = 100*scriptInkW/sInkW;
+    const inkH0 = sInkH*sFontSize0/100;
+    scriptInkTop = capTop - inkH0*0.836;
+
+    /* build block */
+    build.style.left = (W*93/1418)+'px';
+    build.style.top  = (H*169/1012)+'px';
+    build.style.transform='translateY(0px)';
+  }
+
+  /* --- headline --- */
+  const fontSize = 100*cap/mW.aA;
+  const inkWpx   = (mW.aL + mW.aR)*fontSize/100;
+  const scaleX   = wordW / (inkWpx || 1);
+  const A = mW.fA*fontSize/100;
+  const D = mW.fD*fontSize/100;
+  const halfLead = (fontSize - (A+D))/2;
+  const top  = capTop - (halfLead + (A - cap));
+  const left = inkLeft + mW.aL*fontSize/100*scaleX;
+
+  word.style.fontSize = fontSize+'px';
+  word.style.left = left+'px';
+  word.style.top  = top+'px';
+  word.style.transform = 'scaleX('+scaleX+')';
+
+  /* --- script --- */
+  const sFontSize = 100*scriptInkW/sInkW;
+  const sA = mS.fA*sFontSize/100;
+  const sD = mS.fD*sFontSize/100;
+  const sHalf = (sFontSize - (sA+sD))/2;
+  const sTop = scriptInkTop - (sHalf + sA - mS.aA*sFontSize/100);
+  const sLeft = scriptLeft + mS.aL*sFontSize/100;
+
+  scriptEl.style.fontSize = sFontSize+'px';
+  scriptEl.style.left = sLeft+'px';
+  scriptEl.style.top  = sTop+'px';
+
+  /* --- paragraph --- */
+  const wrap = phone || (!phone && H < 620);
+  para.classList.toggle('wrap', wrap);
+
+  if(phone){
+    para.style.left   = (20*s)+'px';
+    para.style.right  = (20*s)+'px';
+    para.style.top    = 'auto';
+    para.style.bottom = (H*0.045)+'px';
+    para.style.width  = 'auto';
+  } else {
+    para.style.bottom = 'auto';
+    para.style.right  = (W*68/1418)+'px';
+    para.style.left   = 'auto';
+    para.style.top    = (H*182/1012)+'px';
+    para.style.width  = (H < 620) ? (0.4*W)+'px' : 'auto';
+  }
+}
+
+/* ---------- cards ---------- */
+function applyCardScale(cs, phv){
+  for(let i=0;i<cards.length;i++){
+    const c = cards[i];
+    c.style.setProperty('--cs', String(cs));
+    c.style.setProperty('--ph', String(phv));
+    c.style.width = (266*cs)+'px';
+    c.classList.toggle('compact', cs < 0.8);
+  }
+}
+function maxCardHeight(){
+  let h=0;
+  for(let i=0;i<cards.length;i++){
+    const v = cards[i].offsetHeight;
+    if(v>h) h=v;
+  }
+  return h;
+}
+
+function layoutCards(){
+  if(phone){
+    const gap = 10*s;
+    const cw  = Math.min(266*s*0.9, (W - 32*s - gap)/2);
+    const cs  = cw/266;
+    applyCardScale(cs, 1);
+
+    const ch   = maxCardHeight();
+    const bot  = H - 16*s;
+    const row2 = bot - ch;
+    const row1 = row2 - gap - ch;
+    const left0= (W - (2*cw + gap))/2;
+
+    const px = [left0, left0+cw+gap, left0, left0+cw+gap];
+    const py = [row1, row1, row2, row2];
+
+    cardState = [];
+    for(let i=0;i<4;i++){
+      cards[i].style.left = px[i]+'px';
+      cards[i].style.top  = py[i]+'px';
+      cardState[i] = {
+        x: px[i], y: py[i], w: cw,
+        side: (i%2===0) ? 'L' : 'R',
+        t0: i<2 ? 11.25 : 11.55,
+        t1: i<2 ? 13.1  : 13.3
+      };
+    }
+    cardGridTop = row1;
+    return;
+  }
+
+  const top    = navBottom + 14*s;
+  const bottom = H - 12*s;
+  const gap    = 12*s;
+  const avail  = bottom - top;
+
+  let cs  = s;
+  let phv = 1;
+
+  applyCardScale(cs, phv);
+  let ch   = maxCardHeight();
+  let need = 2*ch + gap;
+  let ok   = need <= avail;
+
+  if(!ok){
+    while(cs > 0.5){
+      cs = Math.max(0.5, cs - 0.02);
+      applyCardScale(cs, phv);
+      ch   = maxCardHeight();
+      need = 2*ch + gap;
+      if(need <= avail){ ok = true; break; }
+    }
+  }
+  if(!ok){
+    while(phv > 0.45){
+      phv = Math.max(0.45, phv - 0.02);
+      applyCardScale(cs, phv);
+      ch   = maxCardHeight();
+      need = 2*ch + gap;
+      if(need <= avail){ ok = true; break; }
+    }
+  }
+
+  if(!ok){
+    /* ---- single row fallback ---- */
+    const cwS = Math.min(266*s, (W - 24*s - 3*8*s)/4);
+    const csS = cwS/266;
+    applyCardScale(csS, 0.5);
+    ch = maxCardHeight();
+
+    const gg = 8*s;
+    const total = 4*cwS + 3*gg;
+    const x0 = (W - total)/2;
+    const y  = bottom - ch;
+
+    const order = [0,2,1,3]; /* Lumen, Cedar, Maple, Rosewood */
+    cardState = new Array(4);
+    for(let slot=0; slot<4; slot++){
+      const ci = order[slot];
+      const x  = x0 + slot*(cwS+gg);
+      cards[ci].style.left = x+'px';
+      cards[ci].style.top  = y+'px';
+      const outer = (slot===0 || slot===3);
+      cardState[ci] = {
+        x: x, y: y, w: cwS,
+        side: slot<2 ? 'L' : 'R',
+        t0: outer ? 11.25 : 11.55,
+        t1: outer ? 13.1  : 13.3
+      };
+    }
+    cardGridTop = y;
+    return;
+  }
+
+  /* ---- two rows ---- */
+  const cw = 266*cs;
+
+  let yTop = H*195/998;
+  let yBot = H*581/998;
+
+  const maxTop = bottom - 2*ch - gap;
+  yTop = Math.min(Math.max(top, yTop), maxTop);
+
+  const minBot = top + ch + gap;
+  yBot = Math.max(Math.min(bottom - ch, yBot), minBot);
+
+  const x1 = W*79/1418;
+  const x2 = W*1339/1418 - cw;
+  const x3 = W*212/1418;
+  const x4 = W*1209/1418 - cw;
+
+  const px = [x1,x2,x3,x4];
+  const py = [yTop,yTop,yBot,yBot];
+
+  cardState = [];
+  for(let i=0;i<4;i++){
+    cards[i].style.left = px[i]+'px';
+    cards[i].style.top  = py[i]+'px';
+    cardState[i] = {
+      x: px[i], y: py[i], w: cw,
+      side: (i===0||i===2) ? 'L' : 'R',
+      t0: i<2 ? 11.25 : 11.55,
+      t1: i<2 ? 13.1  : 13.3
+    };
+  }
+  cardGridTop = yTop;
+}
+
+/* =========================================================
+   room plate keying
+   ========================================================= */
+let canvasKeyed = false;
+const roomImg = new Image();
+roomImg.crossOrigin = 'anonymous';
+roomImg.onload = function(){ keyGreen(); };
+roomImg.src = ROOM_URL;
+
+function keyGreen(){
+  const ctx = roomCv.getContext('2d');
+  try{
+    ctx.clearRect(0,0,2048,1360);
+    ctx.drawImage(roomImg,0,0,2048,1360);
+    const img = ctx.getImageData(0,0,2048,1360);
+    const d = img.data;
+    for(let i=0;i<d.length;i+=4){
+      const r = d[i]/255, gg = d[i+1]/255, b = d[i+2]/255;
+      const m = r>b?r:b;
+      const k = gg - m;
+      if(k > 0.05){
+        let t = (k - 0.10)/0.28;
+        t = t<0?0:(t>1?1:t);
+        const ss = t*t*(3-2*t);
+        d[i+3] = Math.round((1-ss)*255);
+        const gc = Math.min(gg, m*0.96);
+        d[i+1] = Math.round(gc*255);
+      }
+    }
+    ctx.putImageData(img,0,0);
+    canvasKeyed = true;
+  }catch(e){ /* tainted canvas – leave blank */ }
+}
+
+/* =========================================================
+   readiness
+   ========================================================= */
+let heroReady = false;
+let fontsReady = false;
+const t0 = performance.now();
+
+function whenImage(img){
+  return new Promise(function(res){
+    if(img.complete && img.naturalWidth) return res();
+    img.addEventListener('load', function(){res();}, {once:true});
+    img.addEventListener('error', function(){res();}, {once:true});
+  });
+}
+whenImage(heroImg).then(function(){ heroReady = true; });
+
+(function(){
+  const list = [
+    document.fonts.load('330 100px Outfit'),
+    document.fonts.load('400 100px "Pinyon Script"'),
+    document.fonts.load('300 36px Poppins'),
+    document.fonts.load('400 16px Poppins'),
+    document.fonts.load('500 14px Poppins'),
+    document.fonts.load('600 22px Poppins')
+  ];
+  Promise.all(list).catch(function(){}).then(function(){
+    return document.fonts.ready;
+  }).catch(function(){}).then(function(){
+    fontsReady = true;
+    layout();
+  });
+})();
+
+/* =========================================================
+   reduced motion
+   ========================================================= */
+const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+let reduced = mq.matches;
+
+function updateVideo(){
+  if(reduced){
+    try{ heroVid.pause(); }catch(e){}
+    heroVid.classList.remove('on');
+  } else {
+    const p = heroVid.play();
+    if(p && p.catch) p.catch(function(){});
+  }
+}
+heroVid.addEventListener('playing', function(){
+  if(!reduced) heroVid.classList.add('on');
+});
+heroVid.addEventListener('loadeddata', updateVideo);
+
+if(mq.addEventListener){
+  mq.addEventListener('change', function(){
+    reduced = mq.matches;
+    updateVideo();
+  });
+} else if(mq.addListener){
+  mq.addListener(function(){
+    reduced = mq.matches;
+    updateVideo();
+  });
+}
+
+/* =========================================================
+   render loop
+   ========================================================= */
+let introStart = null;
+let pCur = 0;
+let lastNow = 0;
+
+function frame(now){
+  requestAnimationFrame(frame);
+
+  let dt = (now - lastNow)/1000;
+  if(!(dt > 0)) dt = 0;
+  if(dt > 0.1) dt = 0.1;
+  lastNow = now;
+
+  /* --- intro clock --- */
+  if(introStart === null){
+    if((heroReady && fontsReady) || (now - t0) > 3500) introStart = now;
+  }
+  const I = introStart === null ? 0 : (now - introStart)/1000;
+
+  /* --- scroll clock --- */
+  const top = story.getBoundingClientRect().top;
+  const pT  = clamp(-top / scrollRange, 0, 1);
+
+  if(reduced){
+    pCur = pT;
+  } else {
+    pCur += (pT - pCur) * (1 - Math.exp(-dt/0.187));
+    if(Math.abs(pT - pCur) < 1e-4) pCur = pT;
+  }
+
+  const T = reduced ? (pT < 0.5 ? 6.8 : 13.4) : (6.8 + pCur*6.6);
+
+  render(I, T);
+}
+
+function render(I, T){
+  if(!W || !H) return;
+
+  /* ---------------- intro values ---------------- */
+  let panY = 0, panScale = 1, skyOff = 0;
+  let navOp = 1, titleRise = 0, scriptRise = 0, buildIn = 1;
+
+  if(!reduced){
+    const ep = panEase(win(I, 0, 2.6));
+    panY     = (1 - ep) * 0.355 * H;
+    panScale = 1.13 - 0.13*ep;
+
+    if(I < 1.15)      skyOff = 0.45;
+    else if(I < 2.2)  skyOff = 0.45 - 0.513*riseE1(win(I,1.15,2.2));
+    else if(I < 3.5)  skyOff = -0.063 + 0.063*riseE2(win(I,2.2,3.5));
+    else              skyOff = 0;
+
+    navOp      = navEase(win(I,1.45,2.0));
+    titleRise  = (1 - titleEase(win(I,2.6,4.5))) * 0.62 * H;
+    scriptRise = (1 - titleEase(win(I,2.75,4.65))) * 0.62 * H;
+    buildIn    = buildEase(win(I,5.2,6.0));
+  }
+
+  /* ---------------- scroll values ---------------- */
+  const exitScript = exitEase(win(T, 6.82, 7.25));
+  const exitHead   = exitEase(win(T, 7.0, 7.42));
+  const exitBuild  = exitEase(win(T, 6.85, 7.35));
+
+  let lnS;
+  if(T <= 9.0)       lnS = 1.93;
+  else if(T >= 11.3) lnS = 0;
+  else               lnS = LS_FN(T);
+  if(lnS < 0) lnS = 0;
+
+  const q = clamp(1 - lnS/1.93, 0, 1);
+  const S = Math.exp(lnS) * Math.pow(sEnd, q);
+  const gy = lerp(g.y, gyEnd, q);
+
+  /* ---------------- visible glass rect ---------------- */
+  const gw = g.w * S;
+  const gh = g.h * S;
+
+  const rl = Math.max(0, g.x - gw/2);
+  const rr = Math.min(W, g.x + gw/2);
+  const rt = Math.max(0, gy - gh/2);
+  const rb = Math.min(H, gy + gh/2);
+
+  const rw = Math.max(1e-6, rr - rl);
+  const rh = Math.max(1e-6, rb - rt);
+  const rcx = (rl + rr)/2;
+  const rcy = (rt + rb)/2;
+
+  const kc = Math.max(rw/W, rh/H);
+
+  /* ---------------- push-in ---------------- */
+  let push = 1;
+  if(!reduced){
+    push = 1 + 0.3 * pushEase(win(T, 7.5, 8.35)) * (1 - q);
+  }
+
+  /* ---------------- view / tower transform ---------------- */
+  const viewT =
+    'translate('+rcx+'px,'+rb+'px) ' +
+    'scale('+push+') ' +
+    'translate('+(-rcx)+'px,'+(-rb)+'px) ' +
+    'translate('+rcx+'px,'+(rcy+panY)+'px) ' +
+    'scale('+(kc*panScale)+') ' +
+    'translate('+(-W/2)+'px,'+(-H/2)+'px)';
+
+  view.style.transform  = viewT;
+  tower.style.transform = viewT;
+
+  /* ---------------- skyline rise (inside view) ---------------- */
+  const viewScale = kc * panScale * push;
+  const skyTy = (skyOff*H - panY) / (viewScale || 1);
+  const skyTransform = 'translateY('+skyTy+'px)';
+  heroImg.style.transform = skyTransform;
+  heroVid.style.transform = skyTransform;
+
+  /* ---------------- nav ---------------- */
+  nav.style.opacity = String(navOp);
+
+  /* ---------------- headline ---------------- */
+  head.style.opacity = String(1 - exitHead);
+  head.style.transform = 'translateY('+(titleRise + panY + exitHead*25*s)+'px)';
+
+  /* ---------------- script ---------------- */
+  scriptEl.style.opacity = String(1 - exitScript);
+  scriptEl.style.transform = 'translateY('+(scriptRise + panY + exitScript*25*s)+'px)';
+
+  /* ---------------- build + para + scrim ---------------- */
+  const bOp = buildIn * (1 - exitBuild);
+  const bTy = (1 - buildIn)*18*s + exitBuild*25*s;
+
+  build.style.opacity = String(bOp);
+  build.style.transform = 'translateY('+bTy+'px)';
+
+  para.style.opacity = String(bOp);
+  para.style.transform = 'translateY('+bTy+'px)';
+
+  if(phone) shade.style.opacity = String(bOp);
+
+  /* ---------------- room ---------------- */
+  const showRoom = (T >= 8.98) && canvasKeyed;
+  room.style.opacity = showRoom ? '1' : '0';
+  if(showRoom){
+    room.style.transform =
+      'translate('+g.x+'px,'+gy+'px) ' +
+      'scale('+S+') ' +
+      'translate('+(-g.x+ox)+'px,'+(-g.y+oy)+'px)';
+  }
+
+  /* ---------------- cards ---------------- */
+  for(let i=0;i<4;i++){
+    const c = cardState[i];
+    if(!c) continue;
+    const e = buildEase(win(T, c.t0, c.t1));
+    const from = (c.side === 'L') ? -(c.x + c.w + 40) : (W - c.x + 40);
+    const dx = from * (1 - e);
+    cards[i].style.transform = 'translate('+dx+'px,0px)';
+  }
+}
+
+/* =========================================================
+   boot
+   ========================================================= */
+layout();
+
+let rzTimer = null;
+window.addEventListener('resize', function(){
+  if(rzTimer) clearTimeout(rzTimer);
+  rzTimer = setTimeout(function(){ rzTimer=null; layout(); }, 60);
+}, {passive:true});
+
+window.addEventListener('orientationchange', function(){
+  setTimeout(layout, 120);
+});
+
+window.addEventListener('load', function(){
+  layout();
+  updateVideo();
+});
+
+/* start */
+updateVideo();
+requestAnimationFrame(function(t){
+  lastNow = t;
+  requestAnimationFrame(frame);
+});
+
+})();
+</script>
+</body>
+</html>
